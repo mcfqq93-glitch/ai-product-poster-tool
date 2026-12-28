@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="plain">
+<html lang="zh-CN" data-theme="clover">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,67 +7,67 @@
 <style>
 @font-face{font-family:MaBrush;src:url("字体/MaShanZheng-Regular.ttf") format("truetype")}
 @font-face{font-family:ZhiBrush;src:url("字体/ZhiMangXing-Regular.ttf") format("truetype")}
-/* 标题字体：得意黑，OFL 授权，文件在“字体”文件夹 */
-@font-face{font-family:Smiley;src:url("字体/SmileySans-Oblique.woff2") format("woff2");font-display:swap}
+/* 标题字体：思源宋体，OFL 授权，文件在“字体”文件夹 */
+@font-face{font-family:SongTitle;src:url("字体/NotoSerifSC-Medium.woff2") format("woff2");font-display:swap}
+@font-face{font-family:SongTitle;src:url("字体/NotoSerifSC-Medium-latin.woff2") format("woff2");font-display:swap;unicode-range:U+0-24F}
 
-/* ---------- 颜色：影棚灰墙、白色工作台，四卷背景纸各管一个功能 ---------- */
-:root{--ink:#22262b;--sub:#58616b;--line:#d3d8dc;--field:#8d969f;--bg:#dde1e4;--card:#fff;--main:#22262b;--mainh:#434b54;--soft:#f0f2f4;--ring:#2a6db5;--ok:#1b7f4b;--bad:#b3372b;--head:var(--ink);--title:Smiley,"Microsoft YaHei","PingFang SC",sans-serif}
-[data-theme=xmas]{--ink:#2b2a33;--sub:#5f6270;--line:#e4dfd6;--bg:#35527d;--card:#fffdf8;--main:#1f5c94;--mainh:#2d74b5;--soft:#e8f1f8;--ring:#f2b632;--head:#fff9ea}
-body{--paper:#f4b81c;--on:#22262b;--tint:#fff3d0}
-body[data-tab=nature]{--paper:#2a6db5;--on:#fff;--tint:#e3eefa}
-body[data-tab=poster]{--paper:#b3202a;--on:#fff;--tint:#fbe6e5}
-body[data-tab=check]{--paper:#666d73;--on:#fff;--tint:#e9ecee}
+/* ---------- 颜色：花海是基础配色，圣诞另给一套 ---------- */
+:root{--ink:#f3fbf2;--sub:#d3e6d6;--line:#d4f5d82e;--field:#8fb89a;--bg:#010302;--card:#0a1810;--main:#a9ecaf;--mainh:#caf7c9;--soft:#ffffff12;--ring:#e6f58c;--ok:#9cebA6;--bad:#ffb0a2;--head:var(--ink);--tint:#24613a;
+ --glass:none;--thin:none;--edge:#e2ffe647;--frost:none;--rim:0 0 #0000;--fall:0 26px 50px -22px #000;
+ --input:#00100966;--btn:#04150c8c;--btnh:#ffffff36;--focus:#001009a6;--onmain:#06200f;--veil:#ffffff24;--ph:#a9c4af;--barbg:#0a1b12d1;--pic:#2b2d2c;--pic2:#222423;--pict:#d0d5d2;--title:SongTitle,"Noto Serif SC","Songti SC",SimSun,serif}
+[data-theme=clover]{color-scheme:dark}
+[data-theme=xmas]{--ink:#2b2a33;--sub:#5f6270;--line:#e4dfd6;--field:#8d969f;--bg:#35527d;--card:#fffdf8;--main:#1f5c94;--mainh:#2d74b5;--soft:#e8f1f8;--ring:#f2b632;--ok:#0f6238;--bad:#97251b;--head:#fff9ea;--tint:#fff3d0;
+ --glass:var(--card);--thin:var(--card);--edge:#fffdf8;--frost:none;--rim:inset 0 1px #fff;--fall:0 24px 48px -24px #06251fa6;--input:#fff;--btn:#ffffff80;--btnh:#fff;--focus:#fff;--onmain:#fff;--veil:#ffffff73;--ph:#5f6270;--barbg:#ffffffc7;--pic:#eceeef;--pic2:#dcdfe1;--pict:#4d565f}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding:24px 0 84px}
+/* 花丛从上往下渐疏，融进黑底；画面固定不动，内容在上面滚动 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("图/花海背景.webp") 50% 0/cover var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;min-height:100vh}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-main,header{position:relative;z-index:1;width:min(1240px,100% - 40px);margin:0 auto}
+main,header{position:relative;z-index:1;width:min(1180px,100% - 72px);margin:0 auto}
 main{padding-bottom:56px}
-h1,h2,.head{font-family:var(--title);font-weight:400;margin:0}
+h1,h2,.head{font-family:var(--title);font-weight:500;margin:0}
 p{margin:0 0 10px}.sub{color:var(--sub);font-size:14px}
 :focus-visible{outline:3px solid var(--ring);outline-offset:2px}
 
 /* 按钮的基础样式要放在纸卷之前，后面的才能盖过它 */
-button,.bar a{font:inherit;padding:8px 16px;border-radius:3px;border:1px solid var(--main);background:#fff;color:var(--main);cursor:pointer}
-button:hover,.bar a:hover{background:var(--soft)}
+button,.bar a{font:inherit;padding:8px 16px;border-radius:9px;border:1px solid var(--main);background:var(--btn);color:var(--main);cursor:pointer;transition:background .18s}
+button:hover,.bar a:hover{background:var(--btnh)}
 
 /* ---------- 页头 ---------- */
-header{padding:22px 0 20px}
+header{padding:34px 0 26px}
 #hero{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
-h1{font-size:26px;line-height:1.3;color:var(--head)}
-.modes{display:flex;gap:8px;flex-wrap:wrap}
-.modes button{background:transparent;color:var(--head);border-color:currentColor;font-size:14px;padding:4px 12px}
+h1{font-size:28px;line-height:1.3;letter-spacing:.03em;color:var(--head)}
+.modes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#theme{display:flex;gap:2px;padding:3px;border-radius:12px;border:1px solid var(--edge)}
+#theme button{border:0;background:none}#theme button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
+.modes button{color:var(--head);font-size:14px;padding:4px 12px}
 .scene,.tip,.pal{display:none}
 
-/* ---------- 背景纸卷：四个功能是横杆上的四卷纸，选中的那卷放下来 ---------- */
-.tabs{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 22px 14px}
-.tabs::before{content:"";position:absolute;left:0;right:0;top:21px;height:10px;border-radius:5px;background:linear-gradient(#9aa2a9,#5d656c)}
-.tabs button{--c:#f4b81c;--t:#22262b;position:relative;height:52px;padding:0 4px;border:0;border-radius:7px;color:var(--t);font:400 21px/1 var(--title);white-space:nowrap;
- background:linear-gradient(#ffffff59,#fff0 34%,#00000008 62%,#00000047) var(--c);box-shadow:0 7px 10px -5px #1c232a80}
-#tabNature{--c:#2a6db5;--t:#fff}#tabPoster{--c:#b3202a;--t:#fff}#tabCheck{--c:#666d73;--t:#fff}
-.tabs button[aria-pressed=true]{box-shadow:none}
-.tabs button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;top:46px;height:21px;background:linear-gradient(#00000038,#0000 8px) var(--c)}
-.tabs button:hover{filter:brightness(1.07)}
+/* ---------- 毛玻璃：所有面板共用这一份 ---------- */
+.tabs,.stage,section:not(.stage),#legacy{border:1px solid var(--edge);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--rim),var(--fall)}
+.stage+section,section+section,#legacy,.stage{margin-top:18px}
 
-/* 放下来的纸：标题和示例都摆在上面，底部是纸弯到地面的那道弧 */
-.stage{position:relative;color:var(--on);padding:44px 48px 66px;animation:unroll .55s cubic-bezier(.3,.7,.2,1);
- background:linear-gradient(#0000 calc(100% - 60px),#0000001f calc(100% - 34px),#ffffff24 calc(100% - 10px),#fff0) var(--paper)}
-@keyframes unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.stage .sub{color:inherit}
-.head{font-size:clamp(34px,4.9vw,62px);line-height:1.14;text-wrap:balance}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;background:var(--thin)}
+.tabs button{padding:13px 4px;border:0;border-radius:16px;background:none;color:var(--ink);font:500 18px/1.2 var(--title);white-space:nowrap}
+.tabs button:hover{background:var(--veil)}
+.tabs button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
+
+.stage{position:relative;color:var(--ink);padding:48px 52px 44px;background:var(--thin)}
+.head{font-size:clamp(32px,4.3vw,54px);line-height:1.24;text-wrap:balance}
 .stage .head+.sub{font-size:16px;margin-top:14px}
-.stage img{display:block;width:100%;box-shadow:9px 14px 20px -6px #1a120873}
+.stage img{display:block;width:100%;border-radius:8px;box-shadow:0 18px 30px -14px #06251fb3}
 .stage figure{margin:0;min-width:0}.stage figcaption{font-size:14px;padding-top:9px}
 .stage a{display:block}
 
 /* 种草图：从实拍到封面，一张比一张大 */
-.case .intro{position:absolute;left:48px;top:44px;width:min(780px,60%)}
+.case .intro{position:absolute;left:52px;top:48px;width:min(780px,60%)}
 .case .intro .sub{max-width:25em}
 .example{display:grid;grid-template-columns:.78fr 1fr 1.28fr 1.86fr;gap:26px;align-items:end}
 .example img{aspect-ratio:3/4;object-fit:cover}
-.case>.sub{margin:14px 0 0}
+.case>.sub{margin:18px 0 0}
 
 /* 排字：两种字体排同一张底图 */
 .type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:end}
@@ -75,37 +75,39 @@ h1{font-size:26px;line-height:1.3;color:var(--head)}
 .type .prints img{aspect-ratio:1;object-fit:cover;object-position:50% 0}
 /* 检查：评测里真实出现过的错字 */
 .type .proofs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.crop{position:relative;overflow:hidden;aspect-ratio:480/228;box-shadow:9px 14px 20px -6px #0d1115a6}
-.crop img{position:absolute;width:312.5%;max-width:none;left:-2.1%;top:-26.5%;box-shadow:none}.crop.b img{left:-106.3%}
+.crop{position:relative;overflow:hidden;aspect-ratio:480/228;border-radius:8px;box-shadow:0 18px 30px -14px #06251fb3}
+.crop img{position:absolute;width:312.5%;max-width:none;left:-2.1%;top:-26.5%;border-radius:0;box-shadow:none}.crop.b img{left:-106.3%}
 
 /* ---------- 工作台：左边是这一步做什么，右边是动手的地方 ---------- */
-section:not(.stage){position:relative;background:var(--card);padding:38px 48px 42px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:216px minmax(0,1fr);column-gap:44px;align-content:start}
+section:not(.stage){position:relative;padding:42px 52px 46px;display:grid;grid-template-columns:216px minmax(0,1fr);column-gap:44px;align-content:start}
 section:not(.stage)>*{grid-column:2;min-width:0}
 section:not(.stage)>h2{grid-column:1;grid-row:1/span 30;align-self:start;position:sticky;top:28px}
 section.wide:not(.stage){display:block}
-h2{font-size:25px;line-height:1.3;text-wrap:balance}
-h2 .n{display:block;font-size:54px;line-height:1;margin-bottom:8px}
+h2{font-size:24px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+h2 .n{display:block;font-size:56px;line-height:1;margin-bottom:12px}
 section>.pal{grid-column:auto!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}.two>div{min-width:0}
 
 /* ---------- 图片框：中性灰，避免颜色影响看图 ---------- */
-.pic{height:380px;border:1px dashed #8d969f;border-radius:3px;overflow:auto;background:#eceeef;margin-top:8px;display:flex}
-.pic:not(:has(img)){background:linear-gradient(#eceeef 62%,#dcdfe1 74%,#e6e8ea)}
+.pic{height:380px;border:1px dashed #7d8b88;border-radius:12px;overflow:auto;background:var(--pic);margin-top:8px;display:flex}
+.pic:not(:has(img)){background:linear-gradient(var(--pic) 62%,var(--pic2) 74%,var(--pic))}
 .pic.drop{border:2px solid var(--main);background:#dfe3e5}
 .pic img{margin:auto;max-width:100%;max-height:100%;display:block}
 .pic.big{display:block}.pic.big img{max-width:none;max-height:none;margin:0}
-.pic span{margin:auto;color:#4d565f;text-align:center;padding:12px}.pic span label{color:var(--main);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
+.pic span{margin:auto;color:var(--pict);text-align:center;padding:12px}.pic span label{color:var(--main);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600}
 .pic.mini{height:130px}#review .pic{cursor:zoom-in}
 
 /* ---------- 表单 ---------- */
 label.f{display:block;font-weight:600;margin-bottom:5px}
-input[type=text],select,textarea{resize:vertical;width:100%;padding:9px 11px;border:1px solid var(--field);border-radius:3px;font:inherit;background:#fff;color:inherit;font-weight:400}
+input[type=text],select,textarea{resize:vertical;width:100%;padding:9px 11px;border:1px solid var(--field);border-radius:9px;font:inherit;background:var(--input);color:inherit;font-weight:400}
+input[type=text]:focus,select:focus,textarea:focus{background:var(--focus)}
+::placeholder{color:var(--ph);opacity:1}
 input[type=text]:hover,select:hover,textarea:hover{border-color:var(--main)}
 input[type=file]{font:inherit;font-size:14px;max-width:100%;margin-top:2px;color:var(--sub)}
-input::file-selector-button{font:inherit;padding:5px 12px;margin-right:10px;border-radius:3px;border:1px solid var(--main);background:#fff;color:var(--main);cursor:pointer}
+input::file-selector-button{font:inherit;padding:5px 12px;margin-right:10px;border-radius:9px;border:1px solid var(--main);background:var(--btn);color:var(--main);cursor:pointer}
 input:disabled{opacity:.5}
 input[type=radio],input[type=checkbox],input[type=range]{accent-color:var(--main)}
-button.p,#landCopy,#lgUse{background:var(--main);color:#fff}button.p:hover,#landCopy:hover,#lgUse:hover{background:var(--mainh)}
+button.p,#landCopy,#lgUse{background:var(--main);color:var(--onmain)}button.p:hover,#landCopy:hover,#lgUse:hover{background:var(--mainh)}
 button:disabled{opacity:.45;cursor:default}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .steps{margin:0 0 10px;padding-left:22px}
@@ -115,29 +117,29 @@ button:disabled{opacity:.45;cursor:default}
 #briefFields{margin-top:18px}
 ul{margin:0;padding-left:20px}.ok{color:var(--ok)}.bad{color:var(--bad)}
 
-/* 选中的样子全站统一：深色边线，加当前这卷纸的淡色 */
+/* 选中的样子全站统一：深色边线，加嫩黄绿底 */
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.opts label,.tags label{border:1px solid var(--line);border-radius:3px;padding:8px 11px;cursor:pointer;font-size:14px}
+.opts label,.tags label{border:1px solid var(--line);border-radius:9px;background:var(--soft);padding:8px 11px;cursor:pointer;font-size:14px}
 .opts label:hover,.tags label:hover,.styles label:hover{border-color:var(--field)}
 .opts label:has(:checked),.tags label:has(:checked),.styles label:has(:checked),.lays button[aria-pressed=true]{border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main);background:var(--tint)}
 .row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
 .row:first-of-type{border-top:0;padding-top:0}
 .auditRow{display:grid;grid-template-columns:1fr 120px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
 
-details{border:1px solid var(--line);border-radius:3px;padding:11px 15px;margin-bottom:14px;background:var(--soft)}
+details{border:1px solid var(--line);border-radius:12px;padding:11px 15px;margin-bottom:14px;background:var(--soft)}
 summary{cursor:pointer;font-weight:600;color:var(--main)}details ol{margin:10px 0;padding-left:22px}
-pre,#landText{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-left:4px solid var(--paper);padding:14px 18px;font:inherit;line-height:1.8;margin:10px 0}
-.sug{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:3px;padding:10px 12px;margin-top:8px}
+pre,#landText{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:12px;padding:16px 20px;font:inherit;line-height:1.8;margin:10px 0}
+.sug{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}
 .sug>div:first-child{min-width:0;overflow-wrap:anywhere}.sug .btns{margin:0;flex:none;flex-wrap:nowrap}.sug>button{flex:none;white-space:nowrap}.sug button{padding:5px 12px;font-size:14px}
 
 /* 其他制图方式 */
-#legacy{border:0;border-radius:0;margin:0;padding:0;background:var(--card)}
-#legacy>summary{padding:22px 48px;color:var(--ink);font-size:16px}
-#legacy[open]>summary{border-bottom:1px solid var(--line)}
+#legacy{padding:0;margin-bottom:0}
+#legacy>summary{padding:22px 52px;color:var(--ink);font-size:16px}
+#legacy section{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
 .styles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.styles h3{grid-column:1/-1;margin:14px 0 0;font:400 19px/1.3 var(--title)}.styles h3:first-child{margin-top:0}
-.styles label{position:relative;display:block;border:1px solid var(--line);border-radius:3px;padding:0 12px 11px;cursor:pointer;overflow:hidden}
+.styles h3{grid-column:1/-1;margin:14px 0 0;font:500 19px/1.3 var(--title)}.styles h3:first-child{margin-top:0}
+.styles label{position:relative;display:block;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:0 12px 11px;cursor:pointer;overflow:hidden}
 .styles span{display:block;color:var(--sub);font-size:14px}
 .styles input{position:absolute;left:10px;top:10px;width:18px;height:18px;margin:0}
 .styles svg{display:block;width:calc(100% + 24px);height:112px;margin:0 -12px 9px}
@@ -147,63 +149,84 @@ pre,#landText{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft)
 .lay label.f{margin-top:16px}.lay>div:first-child>label.f:first-child{margin-top:0}
 .lay input[type=range]{width:100%}
 .lay>div:last-child{position:sticky;top:24px}
-#hc{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 84px);margin:0 auto 10px;box-shadow:9px 14px 24px -8px #22262b80}
+#hc{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 84px);margin:0 auto 18px;border-radius:6px;box-shadow:0 14px 26px -16px #06251fb3}
 .lay>div:last-child .sub{text-align:center}
 .lays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.lays button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:5px;font-size:13px;line-height:1.35;border-color:var(--line);color:inherit;background:var(--card)}
+.lays button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:5px;font-size:13px;line-height:1.35;border-color:var(--line);color:inherit;background:var(--soft)}
 .lays button:hover{border-color:var(--field)}
 .lays canvas{display:block;width:100%;height:auto;margin-bottom:5px}.lays small{display:block;color:var(--sub);font-size:12px}
-#letterDemo{font-size:34px;line-height:1.5;overflow-wrap:anywhere;padding:8px 14px;background:var(--soft);margin:8px 0}
+#letterDemo{font-size:34px;line-height:1.5;overflow-wrap:anywhere;padding:8px 14px;background:var(--soft);border-radius:12px;margin:8px 0}
 
 /* ---------- 检查图片 ---------- */
-#verdict{font:400 34px/1.3 var(--title)}
+#verdict{font:500 34px/1.3 var(--title)}
 .wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;white-space:nowrap}
-.bar{position:sticky;bottom:10px;z-index:3;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--ink);border-radius:3px;padding:8px 8px 8px 18px;box-shadow:0 8px 20px -8px #22262b99}
+.bar{position:sticky;bottom:10px;z-index:3;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--barbg);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge);border-radius:14px;padding:8px 8px 8px 18px;box-shadow:0 12px 26px -10px #06251fb3}
 .bar a{text-decoration:none;white-space:nowrap;padding:5px 12px;font-size:14px}.bar b{font-weight:600}
 
 /* ---------- 风景手绘 ---------- */
 .lgHead{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:14px 24px;margin-bottom:12px}
-.lgTabs{display:flex}
-.lgTabs button{background:transparent;color:inherit;border-color:currentColor;border-radius:0}.lgTabs button+button{border-left:0}
-.lgTabs button:hover{background:#ffffff24}
-.lgTabs button[aria-pressed=true]{background:#fff;color:#1f5690}
+.lgTabs{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--soft)}
+.lgTabs button{border:0;background:none;color:inherit}
+.lgTabs button:hover{background:var(--veil)}
+.lgTabs button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
 #lgCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:20px}
 #lgCards button{position:relative;display:block;padding:0;border:0;background:none;color:inherit;line-height:1.5;font-size:14px;text-align:left}
 #lgCards img{aspect-ratio:3/4;object-fit:cover;margin-bottom:8px}
-#lgCards button:hover img{outline:2px solid #ffffffb3;outline-offset:3px}
-#lgCards button[aria-current=true] img{outline:4px solid #fff;outline-offset:0}
-#lgCards button[aria-current=true]::after{content:"已选";position:absolute;right:0;top:0;background:#fff;color:#1f5690;font-size:13px;padding:2px 9px}
+#lgCards button:hover img{outline:2px solid #fff;outline-offset:3px}
+#lgCards button[aria-current=true] img{outline:3px solid var(--main);outline-offset:3px}
+#lgCards button[aria-current=true]::after{content:"已选";position:absolute;right:8px;top:8px;border-radius:7px;background:var(--main);color:var(--onmain);font-size:13px;padding:2px 9px}
 #nature .land{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 #nature .land>*{grid-column:auto}
 #nature .land>div:first-child{position:sticky;top:24px}
 #nature .land h2{margin-bottom:12px}
 #nature label{display:block;margin:15px 0 5px;font-weight:600}
-#nature .compare{position:relative;background:#eceeef;overflow:hidden;margin:auto;aspect-ratio:3/4;max-height:66vh;max-width:100%}
-#nature .compare img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:#eceeef}
+#nature .compare{position:relative;background:var(--pic);overflow:hidden;border-radius:10px;margin:auto;aspect-ratio:3/4;max-height:66vh;max-width:100%}
+#nature .compare img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;background:var(--pic)}
 #landLeft{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 #landLine{position:absolute;left:var(--split);height:100%;border-left:2px solid #fff;box-shadow:0 0 4px #22262b}
 #landSlide{width:100%;margin:14px 0 0}
 #nature .cap{display:flex;justify-content:space-between;color:var(--sub);font-size:13px}
 #landExample,#landReset{margin-top:12px}
-#landGuide{background:var(--tint);padding:10px 12px;margin-top:8px}
+#landGuide{background:var(--tint);padding:10px 14px;border-radius:9px;margin-top:8px}
 #landCopy{padding:10px 20px;margin:18px 0 8px}
 #nature details{margin:0}
-#lgDialog{border:0;padding:18px;border-radius:3px;background:var(--card);color:var(--ink);width:min(94vw,520px);max-height:94dvh}
-dialog::backdrop{background:#15191dd1}
-.stage #lgImage{box-shadow:none}
-#lgImage{display:block;width:100%;object-fit:contain;height:56dvh;background:#eceeef}
+#lgDialog{border:0;padding:20px;border-radius:20px;background:var(--card);color:var(--ink);width:min(94vw,520px);max-height:94dvh}
+dialog::backdrop{background:#06251f8c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.stage #lgImage{box-shadow:none;border-radius:10px}
+#lgImage{display:block;width:100%;object-fit:contain;height:56dvh;background:var(--pic)}
 #lgDialog .lgTools{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #lgImage,#lgDescription{margin:12px 0}
 dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:none}#lgDialog>img{max-width:100%}
 
+/* ---------- 花海主题：绿色花丛从上往下渐疏，融进黑底，小叶片往下落 ---------- */
+[data-theme=clover] header{height:clamp(310px,47vh,500px);padding:22px 0 14px}
+[data-theme=clover] #hero{height:100%;flex-flow:column;flex-wrap:nowrap;justify-content:space-between}
+[data-theme=clover] .modes{order:-1;align-self:flex-end}
+[data-theme=clover] h1{font-size:clamp(34px,4.6vw,62px);line-height:1.2;text-align:center;padding:.5em 1.6em;background:radial-gradient(closest-side,#010302d9,#010302a6 45%,#01030200);text-shadow:0 0 6px #000c,0 2px 18px #000e,0 0 60px #000}
+[data-theme=clover] #theme,[data-theme=clover] #flake{background:#04110bd1;border:1px solid var(--edge)}
+[data-theme=clover] #theme button:not([aria-pressed=true]):hover{background:var(--veil)}
+[data-theme=clover] option{background:#0a1810;color:var(--ink)}
+/* 玻璃面板分两层：外圈 5px 是透亮的玻璃厚边，直接看到后面的花；里面一层轻度虚化，用 brightness 压暗，字才清楚 */
+[data-theme=clover]{--pane:blur(4px) saturate(1.5) brightness(.43);--fill:radial-gradient(120% 90% at 0 0,#c9ffd61f,#c9ffd600 46%),radial-gradient(90% 80% at 100% 100%,#c9ffd614,#c9ffd600 50%),#07251626}
+[data-theme=clover] :is(.tabs,.stage,section:not(.stage),#legacy):not(#legacy section){position:relative;z-index:0;background:linear-gradient(135deg,#d8ffe24d,#d8ffe214 18%,#d8ffe20a 78%,#d8ffe233);box-shadow:inset 0 1px 0 #f0fff48c,inset 1px 0 0 #f0fff433,inset 0 -1px 0 #f0fff426,var(--fall)}
+[data-theme=clover] :is(.tabs,.stage,section:not(.stage),#legacy):not(#legacy section)::before{content:"";position:absolute;inset:5px;z-index:-1;border-radius:16px;pointer-events:none;background:var(--fill);-webkit-backdrop-filter:var(--pane);backdrop-filter:var(--pane);box-shadow:inset 0 1px 0 #e6ffec29,inset 0 0 26px #d6ffe00f}
+[data-theme=clover] .tabs{padding:9px}[data-theme=clover] .tabs button{border-radius:12px}
+
+/* 显卡吃力、浏览器不支持模糊、或系统设了减少透明效果时，面板换成接近实色 */
+[data-theme=clover][data-lite]{--pane:none;--fill:#05130cf0}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-theme=clover]{--fill:#05130cf0}}
+@media(prefers-reduced-transparency:reduce){[data-theme=clover]{--pane:none;--fill:#05130c}}
+
 /* ---------- 圣诞主题 ---------- */
+[data-theme=xmas] body::before{display:none}
 [data-theme=xmas] body{background:linear-gradient(#18233f,#2b4470 45%,#54799f 80%,#86a9c6) fixed var(--bg)}
 [data-theme=xmas] header{display:grid;grid-template-columns:minmax(0,1fr) 480px;align-items:end;gap:16px;padding:44px 0 0}
 [data-theme=xmas] #hero{display:block;align-self:center}
 [data-theme=xmas] h1{font-size:50px;line-height:1.2;margin-bottom:14px}
 [data-theme=xmas] .tip{display:block;color:#d9e6f3;max-width:28em}
 [data-theme=xmas] .modes{margin-top:16px}
-[data-theme=xmas] .modes button:hover,[data-theme=xmas] .lgTabs button:not([aria-pressed=true]):hover{background:#ffffff24}
+[data-theme=xmas] #flake{border-color:currentColor}[data-theme=xmas] #theme{border-color:#ffffff80;background:none}[data-theme=xmas] .modes button:not([aria-pressed=true]):hover{background:#ffffff24}
+[data-theme=xmas] .tabs{margin-top:14px;position:relative}[data-theme=xmas] .tabs button:not([aria-pressed=true]):hover{background:var(--soft)}
 [data-theme=xmas] .scene{display:block;width:100%;height:auto;overflow:visible;margin-bottom:-16px}
 .win{fill:#ffd977;filter:drop-shadow(0 0 4px #ffc94a)}
 .orn{fill:#8fb0a0;transition:fill .5s}.orn.on{fill:#d8392f}.orn.g.on{fill:#ffc53d}.orn.b.on{fill:#3fa9f5}.orn.v.on{fill:#f08a3c}
@@ -231,7 +254,7 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
 @media(max-width:1000px){
  section:not(.stage){display:block;padding:30px 28px 34px}section:not(.stage)>h2{position:static;margin-bottom:14px}
  h2 .n{display:inline;font-size:inherit;margin:0 .3em 0 0}
- .stage{padding:32px 28px 60px}#legacy>summary{padding:20px 28px}
+ .stage{padding:34px 28px 32px}#legacy>summary{padding:20px 28px}
  .case .intro{position:static;width:auto;margin-bottom:24px}
  .example{gap:16px}.type{grid-template-columns:minmax(0,1fr);gap:26px}
  .lay,#nature .land{gap:28px}
@@ -239,8 +262,10 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
 }
 @media(max-width:720px){
  main,header{width:calc(100% - 24px)}
- .tabs{gap:6px;padding:0 6px 12px}.tabs button{height:44px;font-size:16px;border-radius:5px}.tabs::before{top:18px;height:8px}.tabs button[aria-pressed=true]::after{top:38px;height:19px}
- .stage{padding:26px 18px 56px}section:not(.stage){padding:26px 18px 30px}#legacy>summary{padding:18px}
+ header{padding:24px 0 18px}[data-theme=clover] header{height:max(250px,36vh);padding:14px 0 8px}[data-theme=clover] h1{padding:.5em 0;font-size:min(34px,8.1vw)}
+ .tabs,.stage,section:not(.stage),#legacy{border-radius:18px}.stage+section,section+section,#legacy,.stage{margin-top:12px}
+ .tabs{gap:2px;padding:4px}.tabs button{padding:12px 0;font-size:15px;border-radius:14px}
+ .stage{padding:26px 18px 24px}section:not(.stage){padding:26px 18px 30px}#legacy>summary{padding:18px}
  .example{grid-template-columns:repeat(3,1fr);gap:12px}.example figure:last-child{grid-column:1/-1}
  #lgCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}#lgCards button{font-size:13px}
  .type .prints,.type .proofs{gap:10px}
@@ -251,7 +276,7 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
  #lgDialog button{padding:7px 9px}
  [data-theme=xmas] header{grid-template-columns:minmax(0,1fr);gap:0}[data-theme=xmas] .scene{max-width:400px;margin-inline:auto;margin-top:6px}
 }
-@media(prefers-reduced-motion:reduce){.bulb,.who,.wave,.pal,.stage,.scene.joy .who,[data-theme=xmas] .pal{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.bulb,.who,.wave,.pal,.scene.joy .who,[data-theme=xmas] .pal{animation:none}button{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body data-tab="make"><canvas id="snow" aria-hidden="true"></canvas>
@@ -264,7 +289,7 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
 </defs></svg>
 <header><div id="hero"><h1>AI 商品海报与风景手绘</h1>
 <p class="sub tip">每打完一项，树上亮一颗彩球；结论为“可用”时，星星亮起，小人跟着跳。</p>
-<div class="modes"><button id="theme"></button><button id="flake"></button></div></div>
+<div class="modes"><div id="theme" role="group" aria-label="换主题"><button data-k="clover">花海</button><button data-k="xmas">圣诞</button></div><button id="flake"></button></div></div>
 <svg class="scene" id="scene" viewBox="0 0 480 330" role="img" aria-label="雪地里的圣诞树，两边站着圣诞老人、小精灵、姜饼人和雪人，身后是亮着灯的小镇">
 <g><path d="M8 196h84v116H8z" fill="#2f8c7e"/><path d="M4 200L16 164 50 142 84 164 96 200z" fill="#277668"/><path d="M0 203L15 163 50 140 85 163 100 203" fill="none" stroke="#f4f8fb" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path class="win" d="M28 172h18v22H28zM54 172h18v22H54z"/><path d="M37 172v22M28 183h18M63 172v22M54 183h18" stroke="#fff" stroke-width="2"/><path d="M8 206h84v8H8z" fill="#fff"/><path d="M8 206h12v8H8zM32 206h12v8H32zM56 206h12v8H56zM80 206h12v8H80z" fill="#cf352e"/>
 <path d="M104 122h44v190h-44z" fill="#b53a30"/><path d="M98 126L126 62 154 126z" fill="#8fa9c4"/><path d="M126 62l14 32-8-3-6 7-6-7-8 3z" fill="#fff"/><path d="M98 126h56" stroke="#f4f8fb" stroke-width="7" stroke-linecap="round"/><circle class="win" cx="126" cy="149" r="14"/><path d="M126 140v9l6 4" stroke="#6b3a22" stroke-width="2.5" fill="none" stroke-linecap="round"/><path class="win" d="M114 196v-14a6 6 0 0 1 10 0v14zM128 196v-14a6 6 0 0 1 10 0v14z"/>
@@ -1056,10 +1081,10 @@ $('layRead').onclick=()=>{const o=words(),raw=readAI($('layText').value,'排版'
  $('layMsg').textContent=`读到 ${out.length} 种 AI 排版，排在最前面。`+(cutout.size?`AI 多写的字已去掉：${[...cutout].join('、')}。`:'')+(miss?'有排版漏了标题里的字，用之前请核对。':'')+'哪行字位置不合适，直接拖。'};
 function toPoster(){const m=made();if(m.name&&$('hName').value!==m.name){$('hName').value=m.name;$('hPoint').value=m.point;$('hTitle').value=$('hPts').value='';recs=[];turn=0;drawRecs();$('recMsg').textContent=$('recText').value='';$('recGo').textContent='推荐三组文字'}tab('poster');paint()}
 document.fonts.ready.then(paint);paint();
-// 主题和飘雪：雪花画在卡片后面，不挡图片
+// 主题和动效：雪花、叶片都画在卡片后面，不挡图片
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('snow'),cx=cv.getContext('2d');
-let xmas=store('imgcheck-theme')==='xmas',snowOn=store('imgcheck-snow')?store('imgcheck-snow')==='on':!calm,flakes=[],raf=0,last=0;
+let theme=store('imgcheck-skin')==='xmas'?'xmas':'clover',xmas=theme==='xmas',snowOn=store('imgcheck-move')?store('imgcheck-move')==='on':!calm,flakes=[],raf=0,last=0;
 function size(){const d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
  const n=Math.min(320,Math.round(w*h/4500));while(flakes.length<n){const z=Math.random();flakes.push({x:Math.random()*w,y:Math.random()*h,r:1+z*3.2,v:22+z*50,a:.45+z*.5,p:Math.random()*6.3})}flakes.length=n}
 function fall(now){const dt=Math.min((now-last)/1000,.05),w=innerWidth,h=innerHeight;last=now;cx.clearRect(0,0,w,h);cx.fillStyle='#fff';const q=$('hero').getBoundingClientRect();
@@ -1067,11 +1092,25 @@ function fall(now){const dt=Math.min((now-last)/1000,.05),w=innerWidth,h=innerHe
   cx.globalAlpha=f.x>q.left-8&&f.x<q.right&&f.y>q.top-8&&f.y<q.bottom+8?f.a*.18:f.a; // 经过标题文字时变淡
   cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.3);cx.fill()}
  raf=requestAnimationFrame(fall)}
-function mood(){document.documentElement.dataset.theme=xmas?'xmas':'plain';$('theme').textContent=xmas?'换成影棚主题':'换成圣诞主题';
- $('flake').hidden=!xmas;$('flake').textContent=snowOn?'停止飘雪':'开始飘雪';
- cancelAnimationFrame(raf);raf=0;cx.clearRect(0,0,innerWidth,innerHeight);if(xmas&&snowOn&&!document.hidden){last=performance.now();raf=requestAnimationFrame(fall)}}
-$('theme').onclick=()=>{xmas=!xmas;store('imgcheck-theme',xmas?'xmas':'plain');mood()};
-$('flake').onclick=()=>{snowOn=!snowOn;store('imgcheck-snow',snowOn?'on':'off');mood()};
+// 花海：四叶草的小叶片从花丛里松开，左右轻摆着往下落
+const petals=new Image();petals.src='图/花海飘落.webp';let bits=[],born=0,slow=[];
+const sprout=(b,first)=>{const z=Math.random();b.x=Math.random();b.y=first?Math.random():.02+Math.random()*.22;b.age=first?9:0;b.r=9+z*10;b.v=20+z*26+Math.random()*8;b.c=Math.random()*8|0;b.s=14+Math.random()*26;b.k=.7+Math.random()*.6;b.t=Math.random()*6.3;b.a=Math.random()*6.3;b.w=(Math.random()-.5)*.5;b.o=.6+z*.4;return b};
+function drift(now){raf=requestAnimationFrame(drift);const gap=now-last;last=now;
+ // 连续一秒多都跑不顺，就关掉面板模糊
+ if(slow.length<80){slow.push(gap);if(slow.length===80&&slow.slice(20).reduce((a,b)=>a+b)/60>45)document.documentElement.dataset.lite=''}
+ if(now-born<28)return;const dt=Math.min((now-born)/1000,.06);born=now;if(!petals.naturalWidth)return;
+ const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2),n=Math.min(56,Math.round(14+w*h/44000));while(bits.length<n)bits.push(sprout({},true));bits.length=n;
+ cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+ for(const b of bits){b.t+=b.k*dt;b.a+=b.w*dt;b.age+=dt;const sway=Math.sin(b.t),y=b.y*h;b.y+=b.v*(1.15-.45*sway*sway)*dt/h; // 摆到两侧时落得慢一些
+  if(y>h+20){sprout(b);continue}
+  const x=b.x*w+sway*b.s,ang=b.a+Math.cos(b.t)*.7,flip=.62+.38*Math.cos(b.t*1.4+b.a),c=Math.cos(ang)*d,s=Math.sin(ang)*d;
+  cx.globalAlpha=b.o*Math.min(1,b.age/1.2);cx.setTransform(c*flip,s*flip,-s,c,x*d,y*d);cx.drawImage(petals,b.c*128,0,128,128,-b.r,-b.r,b.r*2,b.r*2)}
+ cx.globalAlpha=1;cx.setTransform(d,0,0,d,0,0)}
+function mood(){xmas=theme==='xmas';const leaf=theme==='clover',move=xmas||leaf;document.documentElement.dataset.theme=theme;for(const b of $('theme').children)b.setAttribute('aria-pressed',b.dataset.k===theme);
+ $('flake').hidden=!move;$('flake').textContent=(snowOn?'停止':'开始')+(xmas?'飘雪':'落叶');
+ cancelAnimationFrame(raf);raf=0;cx.clearRect(0,0,innerWidth,innerHeight);if(move&&snowOn&&!document.hidden){last=born=performance.now();if(slow.length<80)slow=[];raf=requestAnimationFrame(xmas?fall:drift)}}
+for(const b of $('theme').children)b.onclick=()=>{theme=b.dataset.k;store('imgcheck-skin',theme);mood()};
+$('flake').onclick=()=>{snowOn=!snowOn;store('imgcheck-move',snowOn?'on':'off');mood()};
 addEventListener('resize',size);document.addEventListener('visibilitychange',mood);
 size();mood();show();draw();
 // 分步摄影
