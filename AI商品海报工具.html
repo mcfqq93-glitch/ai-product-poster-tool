@@ -50,7 +50,7 @@ h1{font-size:28px;line-height:1.3;letter-spacing:.03em;color:var(--head)}
 .tabs,.stage,section:not(.stage),#legacy{border:1px solid var(--edge);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--rim),var(--fall)}
 .stage+section,section+section,#legacy,.stage{margin-top:18px}
 
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;background:var(--thin)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:6px;background:var(--thin)}
 .tabs button{padding:13px 4px;border:0;border-radius:16px;background:none;color:var(--ink);font:500 18px/1.2 var(--title);white-space:nowrap}
 .tabs button:hover{background:var(--veil)}
 .tabs button[aria-pressed=true]{background:var(--main);color:var(--onmain)}
@@ -198,6 +198,22 @@ dialog::backdrop{background:#06251f8c;-webkit-backdrop-filter:blur(14px);backdro
 #lgImage,#lgDescription{margin:12px 0}
 dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:none}#lgDialog>img{max-width:100%}
 
+/* ---------- 风格海报：十种风格的示意小图 ---------- */
+.lookCards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px;margin-top:22px;align-items:start}
+.lookCards button{position:relative;display:block;padding:0;border:0;background:none;color:inherit;line-height:1.5;font-size:14px;text-align:left}
+.lookCards svg{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:8px;margin-bottom:8px;box-shadow:0 18px 30px -14px #06251fb3}
+.lookCards b{display:block;font:500 17px/1.4 var(--title)}.lookCards span{display:block;color:var(--sub);font-size:13px}
+.lookCards button:hover svg{outline:2px solid #fff;outline-offset:3px}
+.lookCards button[aria-pressed=true] svg{outline:3px solid var(--main);outline-offset:3px}
+.lookCards button[aria-pressed=true]::after{content:"已选";position:absolute;right:8px;top:8px;border-radius:7px;background:var(--main);color:var(--onmain);font-size:13px;padding:2px 9px}
+#sxMode{width:max-content;max-width:100%;margin-bottom:14px}
+#sxFix .sug>div{font-size:14px}
+#zsCards.lookCards{grid-template-columns:repeat(6,minmax(0,1fr))}
+#zsPicks{display:flex;flex-wrap:wrap;gap:8px}#zsPicks button{font-size:14px}
+#zsPicks button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--onmain)}
+.zsTabs{width:max-content;max-width:100%;margin-bottom:14px;flex-wrap:wrap}
+#zsFix .sug>div{font-size:14px}#oldMake{margin-top:18px}
+
 /* ---------- 花海主题：绿色花丛从上往下渐疏，融进黑底，小叶片往下落 ---------- */
 [data-theme=clover] header{height:clamp(310px,47vh,500px);padding:22px 0 14px}
 [data-theme=clover] #hero{height:100%;flex-flow:column;flex-wrap:nowrap;justify-content:space-between}
@@ -264,7 +280,9 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
  main,header{width:calc(100% - 24px)}
  header{padding:24px 0 18px}[data-theme=clover] header{height:max(250px,36vh);padding:14px 0 8px}[data-theme=clover] h1{padding:.5em 0;font-size:min(34px,8.1vw)}
  .tabs,.stage,section:not(.stage),#legacy{border-radius:18px}.stage+section,section+section,#legacy,.stage{margin-top:12px}
- .tabs{gap:2px;padding:4px}.tabs button{padding:12px 0;font-size:15px;border-radius:14px}
+ .tabs{gap:2px;padding:4px;grid-template-columns:repeat(6,1fr)}.tabs button{grid-column:span 2}.tabs button:nth-child(n+4){grid-column:span 3}
+ .lookCards,#zsCards.lookCards{grid-template-columns:1fr 1fr;gap:18px 12px}
+.tabs button{padding:12px 0;font-size:15px;border-radius:14px}
  .stage{padding:26px 18px 24px}section:not(.stage){padding:26px 18px 30px}#legacy>summary{padding:18px}
  .example{grid-template-columns:repeat(3,1fr);gap:12px}.example figure:last-child{grid-column:1/-1}
  #lgCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}#lgCards button{font-size:13px}
@@ -279,7 +297,7 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
 @media(prefers-reduced-motion:reduce){.bulb,.who,.wave,.pal,.scene.joy .who,[data-theme=xmas] .pal{animation:none}button{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
-<body data-tab="make"><canvas id="snow" aria-hidden="true"></canvas>
+<body data-tab="looks"><canvas id="snow" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="santa" viewBox="0 0 80 100"><path d="M27 84h11v13H23q-1-6 4-7zM42 84h11v6q5 1 4 7H42z" fill="#33284a"/><path d="M22 56Q14 62 12 74l8 3 6-11z" fill="#e23b3b"/><circle cx="15" cy="77" r="5" fill="#fff"/><g class="wave"><path d="M56 60Q66 54 68 42l-8-3-9 15z" fill="#e23b3b"/><circle cx="65" cy="38" r="5" fill="#fff"/></g><path d="M40 48Q62 50 61 87H19Q18 50 40 48Z" fill="#e23b3b"/><path d="M19 84h42v6H19z" fill="#fff"/><path d="M19 70h42v7H19z" fill="#33284a"/><path d="M35 69h10v9H35z" fill="#ffc53d"/><circle cx="40" cy="36" r="15" fill="#ffd9bf"/><path d="M24 36Q24 60 40 62Q56 60 56 36Q50 44 40 42Q30 44 24 36Z" fill="#fff"/><path d="M34 47q6 5 12 0" stroke="#c94f5b" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="34" cy="34" r="2" fill="#33284a"/><circle cx="46" cy="34" r="2" fill="#33284a"/><circle cx="40" cy="39" r="3" fill="#ff9c8a"/><path d="M25 27Q30 6 50 6Q60 7 66 20Q56 14 53 27Z" fill="#e23b3b"/><rect x="22" y="23" width="36" height="8" rx="4" fill="#fff"/><circle cx="67" cy="22" r="5" fill="#fff"/></symbol>
 <symbol id="ginger" viewBox="0 0 80 100"><g stroke="#c67a3d" stroke-width="16" stroke-linecap="round"><path d="M40 54L15 48M40 54L66 40M37 70L28 90M43 70L52 90"/></g><rect x="27" y="44" width="26" height="36" rx="12" fill="#c67a3d"/><circle cx="40" cy="26" r="20" fill="#c67a3d"/><g stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 42l3 4-3 4 2 4M61 34l5 2 1 5 5 2M22 86l4 3 4-2 4 4M46 91l4-4 4 2 4-3M31 32q9 8 18 0"/></g><circle cx="33" cy="23" r="2.6" fill="#33284a"/><circle cx="47" cy="23" r="2.6" fill="#33284a"/><circle cx="28" cy="30" r="3" fill="#ff9c8a"/><circle cx="52" cy="30" r="3" fill="#ff9c8a"/><path d="M40 48l-10-5v10zM40 48l10-5v10z" fill="#e23b3b"/><circle cx="40" cy="60" r="3.4" fill="#3fa9f5"/><circle cx="40" cy="71" r="3.4" fill="#ffc53d"/></symbol>
@@ -309,7 +327,27 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
 <g><rect x="196" y="288" width="30" height="24" fill="#c23a30"/><path d="M208 288h6v24h-6z" fill="#f0bd45"/><rect x="78" y="292" width="24" height="20" fill="#f0bd45"/><path d="M87 292h6v20h-6z" fill="#c23a30"/></g></g>
 <use class="who" href="#elf" x="6" y="224" width="72" height="90"/><use class="who r" href="#santa" x="66" y="196" width="98" height="122"/><use class="who" href="#ginger" x="326" y="214" width="82" height="102"/><use class="who r" href="#snowman" x="396" y="220" width="78" height="97"/></svg></header>
 <main>
-<nav class="tabs" aria-label="功能"><button id="tabMake" aria-pressed="true">制作种草图</button><button id="tabNature" aria-pressed="false">风景手绘</button><button id="tabPoster" aria-pressed="false">排海报文字</button><button id="tabCheck" aria-pressed="false">检查图片</button></nav>
+<nav class="tabs" aria-label="功能"><button id="tabLooks" aria-pressed="true">风格海报</button><button id="tabMake" aria-pressed="false">制作种草图</button><button id="tabNature" aria-pressed="false">风景手绘</button><button id="tabPoster" aria-pressed="false">排海报文字</button><button id="tabCheck" aria-pressed="false">检查图片</button></nav>
+<div id="looks">
+<div class="stage"><h2 class="head">十种风格，一张实拍照直接出海报</h2>
+<p class="sub">任何商品都能用。选一种风格，复制提示词，和商品实拍照一起发给即梦这类生图 AI，标题和画面一次出齐。</p>
+<div id="sxCards" class="lookCards" role="group" aria-label="海报风格"></div>
+<p class="sub" style="margin:22px 0 0">小图是用同一瓶橙汁画的示意，只看构图和字体，提示词要求 AI 按真实摄影来出图。</p></div>
+<section><h2><span class="n">1</span>写上商品和标题</h2>
+<p class="sub">都可以不填，AI 会看着实拍照自己想。</p>
+<div class="two"><div><label class="f" for="sxName">商品是什么</label><input type="text" id="sxName" placeholder="例如：人参黄精枸杞原浆饮"></div>
+<div><label class="f" for="sxPoint">最想突出的特点</label><input type="text" id="sxPoint" placeholder="例如：独立小袋，随身带"></div>
+<div><label class="f" for="sxTitle">海报标题</label><input type="text" id="sxTitle"><p class="sub" id="sxTip" style="margin:6px 0 0"></p></div></div>
+<p class="warn" id="sxDrug" role="status" hidden>这是药品，公开发布的药品广告要先通过审查。练习可以，不要直接拿去推广，也不要写治疗效果。</p></section>
+<section><h2><span class="n">2</span>复制提示词，去生图</h2>
+<div class="lgTabs" id="sxMode" role="group" aria-label="提示词用途"><button data-m="all" aria-pressed="true">做整张海报</button><button data-m="type" aria-pressed="false">只换标题字体</button></div>
+<ol class="steps" id="sxSteps"></ol>
+<div class="btns"><button class="p" id="sxCopy">复制提示词</button></div><p id="sxMsg" class="sub" role="status" style="margin:8px 0 0"></p>
+<pre id="sxPrompt" tabindex="0"></pre></section>
+<section><h2><span class="n">3</span>出图后，哪里不对改哪里</h2>
+<p class="sub">在同一个对话里接着发，一次只改一处。句子里的“正确的标题”和“……色”换成你自己的内容。</p><div id="sxFix"></div>
+<div class="btns" style="margin-top:18px"><button id="sxCheck">去检查图片</button><button id="sxLay">拿无字图去排海报文字</button></div></section>
+</div>
 <div id="nature" hidden>
 <section id="landGallery" class="stage">
 <div class="lgHead"><h2 class="head">同一片海，不同画法</h2><div class="lgTabs"><button id="lgStyles" aria-pressed="true">10 种画风</button><button id="lgPosters" aria-pressed="false">9 种海报版式</button></div></div>
@@ -357,7 +395,34 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
 <div><canvas width="1800" height="2400" hidden id="landSheet" style="max-width:100%;height:auto" aria-label="对照海报预览"></canvas></div></div></section>
 <section class="wide"><details open><summary>查看当前重绘提示词</summary><div id="landText"></div></details></section>
 </div>
-<div id="make">
+<div id="make" hidden><div class="stage"><h2 class="head">选一套布景，拍出想买的感觉</h2>
+<p class="sub">每套布景都有自己的地方、台面、道具和光。商品旁边放什么，在下一步按商品来挑。</p>
+<div id="zsCards" class="lookCards" role="group" aria-label="布景"></div>
+<p class="sub" style="margin:22px 0 0">小图是手绘示意，每套布景换了一件不同的商品，用来看布景、素材和光。提示词会要求 AI 按真实摄影来出图。</p></div>
+<section><h2><span class="n">1</span>挑商品旁边的素材</h2>
+<div class="two"><div><label class="f" for="zsName">商品是什么</label><input type="text" id="zsName" placeholder="例如：人参黄精枸杞原浆饮"></div>
+<div><label class="f" for="zsKind">素材库</label><select id="zsKind"></select></div></div>
+<p class="f" id="zsPickHead" style="margin:18px 0 8px">点选素材，最多三样</p>
+<div id="zsPicks" role="group" aria-labelledby="zsPickHead"></div>
+<p class="sub" id="zsPickTip" role="status" style="margin:10px 0 0"></p>
+<label class="f" for="zsOwn" style="margin-top:16px">自己写素材</label><input type="text" id="zsOwn" placeholder="例如：一碗刚煮好的小米粥">
+<p class="warn" id="zsDrug" role="status" hidden>这是药品，公开发布的药品广告要先通过审查。练习可以，不要直接拿去推广，也不要写治疗效果。</p></section>
+<section><h2><span class="n">2</span>一套布景，拍一组图</h2>
+<div class="lgTabs zsTabs" id="zsShot" role="group" aria-label="拍哪一张"></div>
+<ol class="steps" id="zsSteps"></ol>
+<div id="zsTextBox"><label class="sure" style="margin-top:0"><input type="checkbox" id="zsText"> 封面直接带一行标题</label>
+<div id="zsTitleBox" hidden><label class="f" for="zsTitle">标题</label><input type="text" id="zsTitle" placeholder="例如：上午十点的一杯"><p class="sub" style="margin:6px 0 0">三到八个字，可以不填，让 AI 来想。</p></div></div>
+<div class="btns"><button class="p" id="zsCopy"></button></div><p id="zsMsg" class="sub" role="status" style="margin:8px 0 0"></p>
+<pre id="zsPrompt" tabindex="0"></pre></section>
+<section><h2><span class="n">3</span>出图后，哪里不对改哪里</h2>
+<p class="sub">在同一个对话里接着发，一次只改一处。方括号里的内容换成你自己的。</p><div id="zsFix"></div></section>
+<section><h2><span class="n">4</span>写笔记，发出去</h2>
+<p class="sub">图都满意以后，在同一个对话里发这段，让 AI 看着图写笔记。发布前自己核对一遍事实。</p>
+<pre id="zsNote" tabindex="0"></pre>
+<div class="btns"><button class="p" id="zsNoteCopy">复制笔记要求</button><button id="zsLay">去排海报文字</button><button id="zsCheck">去检查图片</button></div><p id="zsNoteMsg" class="sub" role="status" style="margin:8px 0 0"></p>
+<div class="btns" style="margin-top:26px"><button id="oldOpen" aria-expanded="false" aria-controls="oldMake">打开原来的分步做法和白底主图</button></div></section>
+<div id="oldMake" hidden>
+
 <div class="stage case"><div class="intro"><h2 class="head">一张实拍照，做成种草封面</h2>
 <p class="sub">先选一个使用时刻，让 AI 准备素材和空景，再试拍和审片。网页负责组织提示词与排字，看图和生图在你选择的 AI 工具中完成。</p></div>
 <div class="example"><figure><a href="图/手串案例/原图.jpg" target="_blank"><img alt="商品实拍" src="图/手串案例/原图.jpg"></a><figcaption>商品实拍</figcaption></figure><figure><a href="图/手串案例/盘扣.png" target="_blank"><img alt="盘扣空景" src="图/手串案例/盘扣.png"></a><figcaption>盘扣空景</figcaption></figure><figure><a href="图/手串案例/底图.png" target="_blank"><img alt="入景试片" src="图/手串案例/底图.png"></a><figcaption>入景试片</figcaption></figure><figure><a href="图/手串案例/封面.png" target="_blank"><img alt="种草封面" src="图/手串案例/封面.png"></a><figcaption>种草封面</figcaption></figure></div>
@@ -428,7 +493,7 @@ dialog>button{position:sticky;top:0;left:0;display:block}dialog>img{max-width:no
 <section><svg class="pal" aria-hidden="true"><use href="#santa"/></svg><h2>其他场景提示词</h2><div id="sceneSourceBox"><label class="f" for="sceneSource">场景素材来源</label><select id="sceneSource"><option value="auto">AI 联网找参考，缺少的素材原创生成</option><option value="create">AI 全部原创生成，不联网</option></select><p class="sub">素材要求已写入下方提示词。把它和实拍照一起发给生图 AI，由 AI 找素材并直接出成图。</p></div><pre id="mPrompt"></pre>
 <p class="sub">到生图工具新开对话，上传同一张实拍照，再粘贴发送。</p>
 <div class="btns"><button class="p" id="mOut">复制提示词</button><button id="mPost">图生成好了，去排海报文字</button><button id="mGo">去检查图片</button><button id="mNew">换一件商品</button></div><p id="mOutMsg" class="sub" role="status"></p></section></details>
-</div>
+</div></div>
 <div id="poster" hidden>
 <div class="stage type"><div><h2 class="head">给底图排上标题</h2>
 <p class="sub">文字由页面排，不交给 AI 画，不会出现错字。先用留了空的底图，效果最好。</p></div>
@@ -829,7 +894,7 @@ $('mRead').onclick=()=>{const o=readAI($('mText').value,'商品');
 $('mOut').onclick=async()=>{const d=made(),k=styleKey();
  const miss=!d.name?'请先填商品是什么':k!=='white'&&!d.point?'请先填一句话卖点':k==='custom'&&!$('cus').value.trim()?'请先写出你要的画面':!$('mSure').checked?'请先核对文字和标志，再勾选第 2 步最下面的确认':'';
  if(miss){$('mOutMsg').textContent=miss;return}await put($('mPrompt').textContent,$('mOutMsg'),$('mPrompt'))};
-function tab(k){document.body.dataset.tab=k;for(const [n,b] of [['nature','tabNature'],['make','tabMake'],['check','tabCheck'],['poster','tabPoster']]){$(n).hidden=n!==k;$(b).setAttribute('aria-pressed',n===k)}}
+function tab(k){document.body.dataset.tab=k;for(const [n,b] of [['looks','tabLooks'],['nature','tabNature'],['make','tabMake'],['check','tabCheck'],['poster','tabPoster']]){$(n).hidden=n!==k;$(b).setAttribute('aria-pressed',n===k)}}
 $('tabMake').onclick=()=>tab('make');$('tabCheck').onclick=()=>tab('check');$('tabPoster').onclick=()=>toPoster();
 const empty=(box,id,t)=>{const s=document.createElement('span'),l=document.createElement('label');l.htmlFor=id;l.textContent=t;s.append(l,document.createElement('br'),'或把图片拖到这里');$(box).replaceChildren(s)};
 $('mGo').onclick=()=>{$('next').click();const d=made(),im=$('mp').querySelector('img');$('name').value=d.name;$('point').value=d.point;$('word').value=d.words.map(s=>wordOf(s)[0]).join('、');$('type').value=styleKey()==='white'?'白底主图':'场景图';
@@ -1417,5 +1482,321 @@ save.onclick=()=>{
 $('tabNature').onclick=()=>tab('nature')
 if(location.hash==='#nature')tab('nature')
 })()
+
+// 风格海报：十种风格各有自己的机位、背景、光和标题，不共用构图
+const SXHEAD="用我上传的商品实拍照，做一张 3:4 竖版商业海报。先认出这是什么商品、它的主要颜色和最打动人的特点，再按下面的画面来做。";
+const SXTAIL="商品还原：外形、比例、颜色、零件数量和包装上的字、图案都按实拍照原样保留，正面的字不被遮挡，看不清的小字保持模糊。照片里原来的手、桌面和杂物去掉。\n其他文字：除了上面写到的标题和小字，不加别的字和图标。内容只写商品的特点和感受，不写功效、价格和销量。";
+const SXFONT='请修改我上传的这张海报：只重新设计标题和小字，商品和画面其他地方保持不变。原来的标题和小字全部换掉，标题的文字和商品的特点有关。';
+const SXFONTEND='其他文字：除了上面写到的标题和小字，不加别的字和图标。商品包装上的字不要改动。内容只写商品的特点和感受，不写功效、价格和销量。';
+// 名称、一句话画面、适合、画面、标题设计、[标题建议, 例子]
+const LOOKS=[["俯拍平铺", "正上方往下拍，像一张摆好的桌布", "食品、茶、文具、饰品、花束", "机位：从正上方垂直往下拍，画面是完全的平面，所有东西都平躺着。\n背景：一整张带细纹的厚纸或亚麻布，铺满画面，颜色取商品的对比色，饱满但不刺眼。\n商品：平躺在画面中央，稍微转一个角度，约占画面三分之一。\n布置：把和商品有关的原料或小物散成一条从左上流到右下的弧线，绕过商品，靠近商品处密，两头稀疏。\n光：正午硬朗的太阳光，每样东西旁边都有一小块边缘清楚的短影子。", "标题设计：一个 4 到 7 个字母的英文单词，用瘦高的高对比衬线大写字母，粗笔画很粗、细笔画细得像线，横着撑满画面宽度，像油墨印在这张布上，透出布的纹理。颜色比背景深一两度。商品和散落的原料真实地压在字母上面，在字上投下影子，字仍然读得出来。\n小字：紧贴大字右下方，用流畅的细笔手写体写一行中文短句，和大字一粗一细形成对比。左上角一行极小的打字机字体写商品名。", ["一个 4 到 7 个字母的英文单词", "CITRUS"]], ["漂浮手绘", "真实商品加手绘小人，轻松可爱", "食品、文具、母婴、日用品", "背景：一整张奶油色的旧纸，从上到下干干净净，只有轻微的纸纹。\n商品：放大到画面的一半，倾斜着浮在空中，正下方远处有一团柔和的椭圆影子。\n布置：两三样真实的相关原料跟着一起漂浮，大小不一。商品边上有两三个手绘的线描小人，用深棕色细笔画成，有的坐在商品上，有的在推它、量它。角落里再有一两处简单的线描小图。\n光：柔和均匀的日光，商品的质感拍得很真实，和手绘线条形成对比。", "标题设计：三到四个汉字，像插画师用蘸饱墨的软头笔一笔写成，笔画圆胖有弹性，起笔重、收笔尖，边缘有干笔的毛边。每个字大小不同、高低错落、互相嵌进对方的空隙，排成两行，整体往右上翘。最后一笔拉出长长的弧线，一直绕到商品旁边。把其中一个点画成和商品有关的小图案，一个手绘小人正坐在横画上。\n小字：跟着弧线走的一行细笔手写英文，旁边一个手画的圆圈，里面写商品名。", ["三到四个汉字", "软乎乎"]], ["巨物微缩", "商品变成一座山、一栋楼，小人在上面生活", "纸巾、日用品、数码、护肤、零食", "机位：从斜上方约 45 度的高空俯瞰，像航拍。\n场景：商品变得像一座建筑那么大，躺在或立在一片微缩世界里。用商品自己的特点变成地形，例如柔软的部分变成雪坡，液体变成河流，绳带变成道路，屏幕变成广场。\n布置：十来个很小的人在商品上活动，动作和商品的特点有关，例如滑雪、露营、划船、搭梯子。人只有商品上一个字那么高。\n光：晴朗的上午，商品投下一大片长影子，盖住旁边的小树和小房子。远近都拍得清楚，像精致的模型。", "标题设计：两到三个汉字，是立在这片微缩世界里的巨大立体字，用场景里的材料做成，例如雪堆成的字、木头搭的字、草皮长出来的字，表面能看到真实的颗粒，侧面有厚度，在地上投下长影子。字形圆润厚实，排在画面上方，正面朝向镜头。小人正架着梯子装最后一笔，还有人坐在字的横画上休息。\n小字：一行小号英文，写在标题旁边的木头路牌上。", ["两到三个汉字", "云朵山"]], ["撕纸拼贴", "一层层撕开的厚纸，复古有手工感", "花束、香氛、茶、文创、食品", "画面：整张海报是手工做的纸拼贴，正对着拍，由四五层撕开的厚纸叠成，纸边有白色毛边，层与层之间有真实的薄影子。\n背景：撕纸拼出一处和商品有关的风景，全部是平面的色块，天空、山、水各是一张纸。\n商品：是画面里唯一真实立体的东西，嵌在纸层中间，下半部被一层撕纸轻轻托住，约占画面高度一半。\n布置：四周一圈是压平的植物标本和旧报纸的碎片，部分伸出画面边缘。\n颜色：旧纸白加两种低饱和的颜色，商品本身的颜色最鲜明。", "标题设计：一个英文单词，每个字母从不同的旧纸上剪下来，有的来自旧报纸，有的是牛皮纸，有的是彩色厚纸，字母用带卷曲装饰的复古衬线体，大小不一，微微歪着，互相叠压，各有各的纸边和薄影子。首字母最大，约为其他字母的两倍，尾巴拉长，长成一根藤蔓绕过商品，藤上开着一朵纸花。标题放在画面下方。\n小字：两三行复古铅字，印在一张撕下来的小标签上，粘在标题旁边。", ["一个英文单词", "Bloom"]], ["偏轴大字", "两个大字压着商品，一侧安静一侧浓烈", "茶、酒、香水、礼盒、滋补饮品", "构图：左侧三分之一几乎空着，是浅色的纸面；右侧三分之二是浓重的深色主画面，两侧自然过渡，看不到分界线。\n商品：立在右侧偏下，顶部盖住第二个字的一小部分，字仍然认得出来。\n布置：一样和商品有关的原料，做成一条长长的弧线，就是标题里长出来的那一样，把字和商品连起来。\n光：一束侧光从左边切进来，商品一半亮一半暗。", "标题设计：两个和商品特点有关的汉字，竖着排，从右上角往下压，每个字约占画面宽度三分之一。用狂放的毛笔书法，墨色饱满，转折处有力，收笔处拖出干枯的飞白，墨点飞溅到旁边。第一个字大，第二个字略小并向左错开。其中一笔特别长，写到一半变成真实的原料，例如根须、枝条、果皮，从平面的字里长出来，绕到商品前面的下方。颜色取包装上最亮的颜色。\n小字：左侧空白处放三小组很小的宋体字，上中下拉开距离，写商品名和特点，最上面一组旁边画一条短细线。", ["两个汉字", "山参"]], ["撞色大字", "颜色浓、字特别大，年轻有冲击力", "包装鲜艳的商品、零食、饮料、数码、服饰", "背景：一整块平涂的高饱和颜色，从上到下没有变化，颜色选包装主色的对比色。\n商品：放大到画面高度的七成，斜着穿过标题，盖住中间的一部分笔画，字仍然认得出来，像要冲出画面。\n光：像用相机闪光灯正面直打，商品明亮，右后方贴着一块边缘清楚的深色影子。\n布置：只有商品和一样被切开的相关原料，原料也很大，从画面一角伸进来，被画面边缘裁掉一半。", "标题设计：一个 4 到 5 个字母的英文单词，用极粗、极窄、瘦高的无衬线大写字母，字母之间几乎贴在一起，撑满画面宽度，像一堵墙，高度约占画面三分之一。商品和原料从字母的空洞里穿进穿出，有的地方在字前面，有的地方被字挡住，像把字打了个结。另外用一行奔放的连笔手写体斜着写过大字，颜色用第二种撞色，笔画细而流畅，和粗字形成强烈对比。\n小字：四个角各放一小行无衬线小字，像唱片封面。", ["一个 4 到 5 个字母的英文单词", "JUICE"]], ["贴脸特写", "镜头怼得很近，商品和材质塞满画面", "洗护、饮料、水果类食品、纸巾、花束", "机位：离得非常近，像用微距镜头贴着拍，商品占满画面的八成，顶部和底部可以出画，正面的字完整。\n商品：沿对角线倾斜，从左上到右下。\n布置：画面剩下的地方全部塞满最能代表商品的原料或材质，紧贴着商品，把它挤在中间，看不到背景。原料表面有水珠、绒毛或纤维这类看得清的细节。\n光：明亮通透的日光穿过原料，边缘发亮，颜色鲜活。\n颜色：整张只有一个色系。", "标题设计：一个英文单词，用一笔连到底的细线花体字写成，像一根发亮的丝带，首尾两笔拉出很长的弧线，顺着商品的边缘飘过，几乎横跨整个画面。丝带有真实的厚度和高光，有几处钻到原料后面又绕出来，单词仍然读得出来。颜色是半透明的白色，边缘透出原料的颜色。\n小字：花体字末端下方，两行间距很大的极细中文小字。", ["一个英文单词", "Fresh"]], ["黑场光束", "几乎全黑，只有一束光，冷静高级", "数码、香水、手表、首饰、酒、黑色包装", "背景：接近纯黑，空无一物。\n光：一束边缘清楚的光从右上方斜射下来，在黑暗里形成一个倾斜的几何光区，照亮商品的一半，另一半只剩一条细细的轮廓亮线。\n商品：立在黑色镜面上，放在画面左下，约占画面高度三分之一，镜面里有清楚的倒影。\n布置：一条细长的曲线形物体从上方垂下来，在光里划过，例如丝带、藤枝或金属线，和商品的特点有关。\n颜色：只有黑、灰和包装上的一种颜色。", "标题设计：一个英文单词，用极瘦极高的衬线大写字母，竖笔细长得像柱子，高度约占画面三分之一，字距很宽，立在商品身后的黑暗里。那束光斜着切过这些字母，被照到的部分是明亮的金属质感，没照到的部分沉进深灰色，看得出轮廓，整个单词仍然读得出来。字母在镜面上也有淡淡的倒影。\n小字：右下角一行极小的细体中文，字距拉得很开。", ["一个英文单词", "NOIR"]], ["极简留白", "大片空白，商品小小的，像美术馆海报", "器物、护肤、香氛、文具、茶", "机位：正对着一面浅色的墙，平视，画面很平。\n背景：八成是带细微颗粒的灰白色墙面，右边有一条从顶到底的竖向色带，颜色取包装的主色并调淡，约占画面宽度三分之一。\n商品：很小，只占画面高度四分之一，放在右下方，压在色带和白墙的交界处，下面是和墙同色的台面。\n布置：只有一样很小的相关物品，放在商品左边，隔开一点距离。\n光：柔和的侧光，墙上有一片很淡的植物影子。", "标题设计：两到三个汉字，竖着排在画面左侧，用笔画极细的现代宋体，字身拉得瘦高，横画细如发丝，竖画末端有锋利的尖角。字号很大，第一个字最大，后面的字逐个变小并左右错开，像沿着台阶往下走。最后一个字的竖画拉成一条极细的长线，一直延伸到商品旁边，把视线带过去。其中一个点用包装的主色，其余是深灰。\n小字：长线中段旁边放两行很小的英文，字母间距很宽。", ["两到三个汉字", "听风"]], ["叠放油画", "东西叠得高高的，像一幅古典油画", "香皂、食品、滋补品、首饰、花束", "背景：一整块手绘的油画布，有斑驳的笔触，颜色浓郁，例如暗紫、赭石、墨绿或群青，选和包装对比最强的一种。\n商品：和两三样相关的原料、旧器皿竖直叠在一起，像叠罗汉，歪歪的刚好保持平衡，商品在最上面或正中间，整摞东西约占画面高度六成。\n布置：最底下散落几样切开的原料，有一样正从上面滑落。\n光：像古典油画的侧光，从左边来，颜色厚重，暗部带暖色，影子落在画布上。\n质感：真实摄影，表面有皮革、果皮、陶土的粗糙感，色调像旧胶片。", "标题设计：一个英文单词，用十九世纪老海报那种华丽的装饰衬线体，字母有粗有细，边角带卷曲的花饰，排成一道拱形，像门楣一样罩在整摞东西的上方。首尾两个字母的卷尾特别长，往下垂，缠住最上面的那样东西。字是用厚厚的油彩画在画布上的，看得见笔触和颜料凸起，用暗金色，受光处发亮。\n小字：拱形标题下方正中一行斜体小字，两边各一条短短的波浪花饰。", ["一个英文单词", "ORCHARD"]]];
+const SXFIX=[["包装上的字错了", "只修改商品，对照我上传的实拍照，逐字恢复文字和图案的形状、位置，其他画面保持不变。"],
+ ["标题的字错了", "标题逐字改成“正确的标题”，字体风格、位置和大小不变，其他画面保持不变。"],
+ ["想自己排字", "去掉画面里新加的标题和小字，保留商品上的字，其他画面保持不变。"],
+ ["想换个颜色", "构图和商品保持不变，把背景换成……色，标题颜色跟着调整。"]];
+// 风格海报：小图用同一瓶橙汁示意十种构图，字体宽度用 textLength 固定，缺字体时版式也不会散
+const [sxArt,sxKit]=(()=>{
+ const S=(x,y,r,a=0)=>`<use href="#sxSlice" x="-12" y="-12" width="24" height="24" transform="translate(${x} ${y}) rotate(${a}) scale(${r/12})"/>`;
+ const O=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#sxOr)"/><circle cx="${x+r*.15}" cy="${y-r*.7}" r="${r*.09}" fill="#5b6b2a"/>`;
+ const L=(x,y,a,k=1)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${k})" d="M0 0Q8-9 20-2Q10 6 0 0Z" fill="#4f7f3c"/>`;
+ const B=(x,y,k,a=0,o='')=>`<use href="#sxBottle" width="40" height="92" ${o} transform="translate(${x} ${y}) rotate(${a}) scale(${k}) translate(-20 -46)"/>`;
+ const sh=(x,y,k,a,c='#000',o=.3)=>`<use href="#sxShape" width="40" height="92" fill="${c}" opacity="${o}" transform="translate(${x} ${y}) rotate(${a}) scale(${k}) translate(-20 -46)"/>`;
+ const T=(s,x,y,z,w,f,c,o='')=>`<text x="${x}" y="${y}" font-size="${z}" ${w?`textLength="${w}" lengthAdjust="spacingAndGlyphs"`:''} font-family='${f}' fill="${c}" ${o}>${s}</text>`;
+ const SE='SongTitle,"Songti SC",Georgia,serif',MA='MaBrush,KaiTi,serif',ZH='ZhiBrush,KaiTi,cursive',BK='Impact,"Arial Narrow","Arial Black",sans-serif',SA='"Microsoft YaHei","PingFang SC",sans-serif',BD='Bodoni MT,Didot,"Times New Roman",serif';
+ const R=(c,x=0,y=0,w=150,h=200,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${o}/>`;
+ const man=(x,y,k=1,c='#5a3a26')=>`<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${c}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-9" r="2.6" fill="#fff7e6"/><path d="M-4-10.500Q0-15 4-10.500ZM0-6v6M0-4l-4 3M0-4l4-2M0 0l-3 6M0 0l4 5"/></g>`;
+ const dot=(x,y,c)=>`<path d="M${x} ${y}v3.200" stroke="${c}" stroke-width="1.700" stroke-linecap="round"/><circle cx="${x}" cy="${y-1.700}" r="1.100" fill="#f3cfae"/>`;
+ const arc=[[16,40,8],[32,31,5],[50,30,9],[27,56,4],[112,46,6],[122,146,9],[106,164,6],[128,168,5],[92,176,9],[72,184,5],[56,172,4]];
+ const jag=(y,a,s)=>{let d=`M-5 ${y}`;for(let i=0;i<=16;i++)d+=`L${i*10-5} ${(y+Math.sin(i*1.3+s)*a+Math.sin(i*3.1+s)*a*.4).toFixed(1)}`;return d+'V210H-5Z'};
+ const torn=(y,a,s,c)=>`<path d="${jag(y+1.500,a,s)}" fill="#0003"/><path d="${jag(y,a,s)}" fill="#fbf5e8"/><path d="${jag(y+3,a,s+.12)}" fill="${c}"/>`;
+ const art=[
+ // 1 俯拍平铺
+ R('#a9cdbd')+R('url(#sxWeave)')+T('CITRUS',5,132,84,140,SE,'#4f8a78','font-weight="700"')
+  +arc.map(([x,y,r])=>`<circle cx="${x+3}" cy="${y+3}" r="${r}" fill="#12382c" opacity=".35"/>`+S(x,y,r,x*7)).join('')+L(38,44,20,.7)+L(112,152,200,.7)
+  +sh(79,106,.98,14,'#12382c',.38)+B(75,102,.98,14)+T('一口清晨',92,143,15,0,ZH,'#1d4c3c')+T('ORANGE JUICE',9,14,5,42,'Courier New,monospace','#1d4c3c'),
+ // 2 漂浮手绘
+ R('#f6ead0')+`<ellipse cx="80" cy="184" rx="36" ry="5" fill="#7a5a36" opacity=".28"/>`
+  +`<g transform="rotate(-9 60 50)">${T('橙',10,52,46,0,MA,'#7b4320')+T('好',56,45,34,0,MA,'#7b4320')+T('喝',90,58,44,0,MA,'#7b4320')}<path d="M126 58q18 8 8 30q-5 10-14 12" fill="none" stroke="#7b4320" stroke-width="2.600" stroke-linecap="round"/></g>`
+  +B(76,122,.98,-24)+S(30,112,12,20)+O(124,134,11)+S(118,166,8,60)+L(24,142,-20,.9)+L(108,96,30,.7)
+  +man(83,24,.9)+man(98,81,1.05)+man(36,172,1.1)+`<path d="M12 178h16M14 178v7M26 178v7M112 22q5-6 9 0q6-3 8 2h-20q-2-1 3-2" fill="none" stroke="#5a3a26" stroke-linecap="round"/>`,
+ // 3 巨物微缩
+ R('url(#sxSky)')+`<path d="M0 70Q30 52 62 66T150 56V200H0Z" fill="#a8cf86"/><path d="M0 92Q50 74 96 92T150 88V200H0Z" fill="#7fb765"/>`
+  +[...Array(5)].map((_,i)=>T('橙山',24+i*.7,64+i*.9,48,0,MA,'#4d7c34')).join('')+T('橙山',23,63,48,0,MA,'#dff2b6')
+  +`<path d="M150 118Q104 116 96 142T40 200H92Q104 166 150 152Z" fill="#f8b445"/><path d="M150 124Q112 122 104 144T62 200" fill="none" stroke="#fff" stroke-width="1" opacity=".6"/>`
+  +`<path d="M42 176L128 200H20Z" fill="#234d1c" opacity=".25"/>`+sh(76,138,1.150,63,'#1d3d17',.35)+B(72,132,1.150,60)
+  +[[12,112],[20,106],[134,100],[142,108],[126,96],[14,178],[24,186],[136,178]].map(([x,y])=>`<path d="M${x} ${y}l-5 9h10z" fill="#3f7a3a"/>`).join('')
+  +`<path d="M97 66l5-28M101 67l5-28M98 60h4M99 54h4M100 48h4M101 42h4" stroke="#8a5a30" stroke-width="1"/>`
+  +dot(104,36,'#d8433a')+dot(52,21,'#2f62b5')+dot(60,116,'#d8433a')+dot(78,122,'#2f62b5')+dot(96,133,'#f1f1f1')+dot(116,136,'#d8433a')+dot(38,160,'#2f62b5')+dot(118,172,'#6b3fa0'),
+ // 4 撕纸拼贴
+ R('#6f94a8')+`<circle cx="112" cy="38" r="17" fill="#fbf5e8"/><circle cx="112" cy="38" r="15" fill="#eeb053"/>`+torn(78,6,1,'#8fb0a0')+torn(100,5,3,'#55806a')
+  +sh(77,97,1.120,0,'#14251c',.35)+B(74,94,1.120)+torn(138,4,5,'#efe3c8')
+  +`<path d="M20 160Q0 120 22 84T52 34" fill="none" stroke="#3f6a45" stroke-width="2.200"/>`+L(12,122,190,.8)+L(20,92,-40,.8)+L(30,66,190,.7)+L(44,46,-30,.8)
+  +`<g transform="translate(54 30)">${[0,72,144,216,288].map(a=>`<ellipse rx="4" ry="7" cy="-7" transform="rotate(${a})" fill="#fff6e4" stroke="#d9c7a2" stroke-width=".5"/>`).join('')}<circle r="3" fill="#eeb053"/></g>`
+  +[['O',8,174,42,30,40,'#d8772c','#fff3dc',-6],['r',42,168,24,18,24,'#fffaf0','#2f4a3a',5],['a',60,172,24,19,25,'#c9a877','#2b2017',-5],['n',80,167,24,19,25,'#fffaf0','#a83f24',4],['g',99,171,24,19,28,'#55806a','#fff3dc',-4],['e',119,168,26,20,25,'#eeb053','#2b2017',7]]
+   .map(([c,x,y,z,w,h,b,f,a])=>`<g transform="rotate(${a} ${x+w/2} ${y})">${R('#0004',x+1,y-h+8,w,h)+R(b,x,y-h+7,w,h,'stroke="#fffaf0" stroke-width="1"')}<text x="${x+w/2}" y="${y}" font-size="${z}" text-anchor="middle" font-weight="700" font-family="Georgia,serif" fill="${f}">${c}</text></g>`).join('')
+  +T('FRESH JUICE · 1928',44,192,6,62,'Courier New,monospace','#4d3a24'),
+ // 5 偏轴大字
+ R('#eadfc8')+R('url(#sxSide)')+T('鲜',68,72,76,0,MA,'#f5a32c')+T('橙',58,136,66,0,MA,'#f5a32c')
+  +`<path d="M66 70l-4-3M60 82l-3 2M139 74l4 3M55 90l-2-3" stroke="#f5a32c" stroke-width="2" stroke-linecap="round"/>`
+  +`<path d="M124 124Q148 146 122 158T62 176Q48 184 54 194" fill="none" stroke="#c96a12" stroke-width="7" stroke-linecap="round"/><path d="M124 122Q146 144 121 155T61 173Q47 181 53 191" fill="none" stroke="#f9b750" stroke-width="4" stroke-linecap="round"/>`
+  +B(102,146,.98)+`<path d="M82 171Q92 166 102 167T124 157" fill="none" stroke="#f9b750" stroke-width="4.500" stroke-linecap="round"/>`
+  +`<path d="M10 22h14" stroke="#4a3a26" stroke-width=".8"/>`+T('原浆橙汁',10,33,6.500,0,SE,'#4a3a26')+T('整颗鲜榨',10,98,5.500,0,SE,'#4a3a26')+T('带果肉',10,107,5.500,0,SE,'#4a3a26')+T('冷藏更好喝',10,180,5.500,0,SE,'#4a3a26'),
+ // 6 撞色大字
+ R('#2348d8')+T('JUICE',4,128,92,142,BK,'#fff')+sh(88,106,1.550,18,'#0b1c6b',.55)+B(80,100,1.550,18)
+  +`<g clip-path="url(#sxWeft)">${T('JUICE',4,128,92,142,BK,'#fff')}</g>`+S(138,190,34,10)+S(6,14,20,40)
+  +T('so fresh',16,120,40,118,ZH,'#ffd84a','transform="rotate(-12 75 110)"')
+  +T('NO.01',34,12,5.500,0,SA,'#fff')+T('300ML',126,12,5.500,0,SA,'#fff')+T('REAL FRUIT',6,194,5.500,0,SA,'#fff'),
+ // 7 贴脸特写
+ R('#e98a1c')+S(20,24,40,10)+S(128,34,46,50)+S(8,120,42,80)+S(140,130,40,20)+S(40,196,44,30)+S(118,196,38,70)+sh(80,104,2.050,-26,'#7a3504',.5)+B(75,98,2.050,-26)+S(22,176,26,15)+S(134,60,22,44)
+  +`<g fill="none" stroke-linecap="round"><path d="M-6 150C20 176 40 128 60 134" stroke="#fff" stroke-width="2.200" opacity=".9"/><path d="M112 112C130 96 128 78 156 84" stroke="#fff" stroke-width="2.200" opacity=".9"/></g>`
+  +T('Fresh',30,184,62,98,ZH,'#fff','transform="rotate(-12 75 170)"')
+  +[[30,30],[118,20],[132,150],[14,140],[52,188],[98,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.400" fill="#fff" opacity=".75"/>`).join(''),
+ // 8 黑场光束
+ R('#050505')+R('url(#sxFloor)',0,160,150,40)+`<g transform="translate(0 160) scale(1 3)">${T('ORANGE',12,-8,34,128,BD,'#2f2f2f')}</g><path d="M150-10L104-10 26 160H104Z" fill="url(#sxBeam)"/><g clip-path="url(#sxLit)"><g transform="translate(0 160) scale(1 3)">${T('ORANGE',12,-8,34,128,BD,'#f0e2cc')}</g></g>`
+  +`<path d="M112-4C84 34 132 58 106 92S78 128 92 146" fill="none" stroke="#e8902a" stroke-width="2.400"/>`+B(44,131,.64)+`<g opacity=".28" transform="translate(0 320) scale(1 -1)">${B(44,131,.64)}</g>`+`<path d="M34 104h10v56H34z" fill="#050505" opacity=".55"/>`+T('一束光，一颗橙',98,190,5,42,SA,'#b9b2a6'),
+ // 9 极简留白
+ R('#ecebe6')+R('#f3cf9f',96,0,54,166)+R('#e2e0d9',0,166)+`<g stroke="#8d8b83" stroke-width="5" opacity=".13" fill="none"><path d="M70-6Q84 40 58 92M76 14l26 14M74 38l28 18M68 60l22 20M78 16l-26 8M74 40l-28 6"/></g>`
+  +`<g transform="translate(10 66) scale(.82 1.350)">${T('橙',0,0,50,0,SE,'#3b3b39')}</g><g transform="translate(24 110) scale(.82 1.350)">${T('光',0,0,34,0,SE,'#3b3b39')}</g><path d="M46 112V160H92" fill="none" stroke="#3b3b39" stroke-width=".7"/><circle cx="56" cy="24" r="3" fill="#e8902a"/>`
+  +T('LIGHT OF',52,134,4.500,26,SA,'#6b6a66')+T('AN ORANGE',52,141,4.500,30,SA,'#6b6a66')+`<ellipse cx="116" cy="170" rx="16" ry="2" fill="#0002"/>`+B(108,143,.58)+O(82,163,5),
+ // 10 叠放油画
+ R('#4a2f56')+R('url(#sxOil)')+`<g opacity=".16" stroke-width="7" stroke-linecap="round"><path d="M10 40l26-12M108 22l30 10M20 96l22-10M118 96l24-14M14 140l20 6" stroke="#c79ad0"/><path d="M34 60l20-8M112 62l24 6M8 118l24-6M112 130l28-6" stroke="#1c0d25"/></g>`+R('#2a1722',0,176,150,24)
+  +`<path id="sxArc" d="M14 62Q75-14 136 62" fill="none"/><text font-size="27" font-weight="700" font-family="Georgia,serif" fill="#e2b04c"><textPath href="#sxArc" textLength="142" lengthAdjust="spacingAndGlyphs">ORANGE</textPath></text>`
+  +`<g fill="none" stroke="#e2b04c" stroke-width="1.700" stroke-linecap="round"><path d="M14 66q-8 14 4 20q9 3 9-5q-1-6-7-3"/><path d="M136 66q8 14-4 20q-9 3-9-5q1-6 7-3"/><path d="M56 50q4-3 7 0M88 50q4-3 7 0" stroke-width=".9"/></g>`+T('since the orchard',66,51,5,20,'Georgia,serif','#e2b04c','font-style="italic"')
+  +`<ellipse cx="80" cy="184" rx="48" ry="5" fill="#0007"/><path d="M44 152h62q-4 26-22 27v5H66v-5Q48 178 44 152Z" fill="#a9643a"/><path d="M44 152h62l-1 6H45z" fill="#cf8a58"/>`+O(60,142,13)+O(88,143,14)+O(75,122,12)+B(80,86,.62,9)+S(28,180,10,20)+S(122,178,8,60)+S(110,148,7,30)+L(94,130,-30,.8),
+ ].map(s=>`<svg viewBox="0 0 150 200" aria-hidden="true">${s}</svg>`);
+ return[art,{S,O,L,B,sh,T,R}]})();
+const sxDefs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="sxOr" cx=".35" cy=".3" r=".8"><stop stop-color="#ffc05a"/><stop offset=".6" stop-color="#f08a1d"/><stop offset="1" stop-color="#b9540c"/></radialGradient>
+<linearGradient id="sxJu"><stop stop-color="#c9640c"/><stop offset=".3" stop-color="#ffb13d"/><stop offset=".72" stop-color="#f28c1c"/><stop offset="1" stop-color="#a84c08"/></linearGradient>
+<linearGradient id="sxSky" x2="0" y2="1"><stop stop-color="#8fc7ea"/><stop offset=".5" stop-color="#e9f5f4"/></linearGradient>
+<linearGradient id="sxSide"><stop offset=".22" stop-color="#1f1510" stop-opacity="0"/><stop offset=".48" stop-color="#2a1a12"/><stop offset="1" stop-color="#140c08"/></linearGradient>
+<linearGradient id="sxBeam" x1=".8" y1="0" x2=".3" y2="1"><stop stop-color="#fff2dc" stop-opacity=".5"/><stop offset="1" stop-color="#fff2dc" stop-opacity=".12"/></linearGradient>
+<linearGradient id="sxFloor" x2="0" y2="1"><stop stop-color="#262321"/><stop offset="1" stop-color="#050505"/></linearGradient>
+<radialGradient id="sxOil" cx=".25" cy=".35" r="1"><stop stop-color="#8a5a94" stop-opacity=".75"/><stop offset="1" stop-color="#1d0f26" stop-opacity=".8"/></radialGradient>
+<pattern id="sxWeave" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0h3M0 0v3" stroke="#fff" stroke-width=".5" opacity=".28"/></pattern>
+<clipPath id="sxWeft"><path d="M0 98h62v40H0zM98 40h52v44H98z"/></clipPath><clipPath id="sxLit"><path d="M150-10L104-10 26 160H104Z"/></clipPath>
+<symbol id="sxSlice" viewBox="-12 -12 24 24"><circle r="12" fill="#ec8a1f"/><circle r="10.600" fill="#ffe9bd"/>${[0,45,90,135,180,225,270,315].map(a=>`<path transform="rotate(${a})" d="M0-1.200L3.300-8.600Q0-10.800-3.300-8.600Z" fill="#f9a83a"/>`).join('')}</symbol>
+<symbol id="sxShape" viewBox="0 0 40 92"><path d="M13 0h14v17q1 8 7 13 4 4 4 9v45q0 8-8 8H10q-8 0-8-8V39q0-5 4-9 6-5 7-13z"/></symbol>
+<symbol id="sxBottle" viewBox="0 0 40 92"><path d="M13 0h14v17q1 8 7 13 4 4 4 9v45q0 8-8 8H10q-8 0-8-8V39q0-5 4-9 6-5 7-13z" fill="url(#sxJu)"/><path d="M12 0h16v10H12z" fill="#2c6a4c"/><path d="M12 0h5v10h-5z" fill="#fff" opacity=".25"/><path d="M2 45h36v28H2z" fill="#fff8e8"/><circle cx="20" cy="54" r="5" fill="#f08a1d"/><path d="M20 49q3-4 7-2-3 4-7 2z" fill="#4f7f3c"/><path d="M11 63h18M14 67h12" stroke="#2c6a4c" stroke-width="1.600"/><path d="M7 40v44" stroke="#fff" stroke-width="2" opacity=".45" stroke-linecap="round"/></symbol>
+</defs></svg>`;
+document.body.insertAdjacentHTML('beforeend',sxDefs);
+let sxAt=0,sxOnly=false;
+const sxLook=()=>LOOKS[sxAt],sxVal=id=>$(id).value.trim().replace(/^[“"「《]+|[”"」》。.，,；;]+$/g,'');
+const sxFixText=t=>sxVal('sxTitle')?t.replace('正确的标题',()=>sxVal('sxTitle')):t;
+function sxText(){
+ const [,,,body,title]=sxLook(),n=sxVal('sxName'),p=sxVal('sxPoint'),t=sxVal('sxTitle');
+ const extra=[n&&`商品是${n}。`,p&&`最想突出的特点：${p}。`].filter(Boolean).join('');
+ const say=t?`\n标题写“${t}”，逐字准确，只写这一遍。上面说的字母或汉字，都换成这几个字来设计。`:'';
+ return sxOnly?`${SXFONT}${extra?'\n'+extra:''}\n${title}${say}\n${SXFONTEND}`:`${SXHEAD}${extra?'\n'+extra:''}\n${body}\n${title}${say}\n${SXTAIL}`
+}
+function sxDraw(){
+ const [n,,,,,tip]=sxLook();[...$('sxCards').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===sxAt));
+ for(const b of $('sxMode').children)b.setAttribute('aria-pressed',(b.dataset.m==='type')===sxOnly);
+ $('sxTitle').placeholder='例如：'+tip[1];$('sxTip').textContent=`“${n}”适合${tip[0]}。越短越好看，也越不容易写错。`;
+ $('sxSteps').innerHTML=(sxOnly?['在生图 AI 里新开对话，上传已经出好的海报。','粘贴这段提示词发送，画面不动，只换标题和小字。']:['在生图 AI 里新开对话，上传商品实拍照。','粘贴这段提示词发送。每换一种风格都新开一次，画面才拉得开差别。']).map(s=>`<li>${s}</li>`).join('');
+ $('sxCopy').textContent=sxOnly?`复制“${n}”的字体提示词`:`复制“${n}”提示词`;$('sxPrompt').textContent=sxText();$('sxMsg').textContent='';
+ document.querySelectorAll('.sxSay').forEach((e,i)=>e.textContent=sxFixText(SXFIX[i][1]));
+ $('sxDrug').hidden=!/药|止痒|无比滴|無比滴/.test($('sxName').value)
+}
+$('sxCards').append(...LOOKS.map(([n,d,fit],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=sxArt[i]+`<b>${i+1} ${n}</b><span>${d}</span><span>适合${fit}</span>`;b.onclick=()=>{sxAt=i;sxDraw()};return b}));
+for(const b of $('sxMode').children)b.onclick=()=>{sxOnly=b.dataset.m==='type';sxDraw()};
+for(const id of ['sxName','sxPoint','sxTitle'])$(id).oninput=sxDraw;
+$('sxCopy').onclick=async()=>{if(await put(sxText(),$('sxMsg'),$('sxPrompt')))$('sxMsg').textContent=sxOnly?'已复制。和出好的海报一起发给生图 AI。':'已复制。和商品实拍照一起发给生图 AI。'};
+// 一行纠错话加复制按钮，风格海报和种草图共用
+function fixRow(h,t){const d=document.createElement('div'),a=document.createElement('div'),b=document.createElement('button'),s=document.createElement('b'),p=document.createElement('div'),m=document.createElement('span');
+ d.className='sug';s.textContent=h;p.className='sub';p.textContent=t;m.setAttribute('role','status');m.className='sub';a.append(s,p,m);b.textContent='复制';b.onclick=()=>put(p.textContent,m,p);d.append(a,b);return[d,p]}
+$('sxFix').append(...SXFIX.map(([h,t])=>{const [d,p]=fixRow(h,t);p.classList.add('sxSay');return d}));
+$('sxCheck').onclick=()=>{const n=$('sxName').value.trim();if(n&&!$('name').value)$('name').value=n;$('type').value='场景图';tab('check');auto();show();scrollTo(0,0)};
+$('sxLay').onclick=()=>{const n=$('sxName').value.trim();toPoster();if(n&&!$('hName').value)$('hName').value=n;scrollTo(0,0)};
+$('tabLooks').onclick=()=>tab('looks');
+sxDraw();
+
+// 种草图：十二套布景，各有自己的地方、台面、道具、光和机位
+const ZSHEAD="用我上传的商品实拍照，拍一张 3:4 竖版的小红书种草图，要像生活方式摄影师搭好景、用相机实拍出来的照片。先认出这是什么商品、它的主要颜色和最打动人的特点，再按下面的布景来拍。";
+const ZSTAIL="主次：商品是全图最清楚、最先被看到的东西，大约占画面高度的一半。道具一共不超过五样，都比商品安静。\n真实感：每样东西都是真实尺寸，放在台面上有重量，接触的地方有影子。留着有人刚用过的痕迹，比如布上的褶、台面的碎屑、杯沿的水痕。东西摆得随手，前后错开，有一两样被画面边缘切掉一半。不用圆形展台，不左右对称，不让东西飘着。\n商品还原：外形、比例、颜色、零件数量和包装上的字、图案都按实拍照原样保留，正面的字不被遮挡，看不清的小字保持模糊。照片里原来的手、桌面和杂物去掉。";
+const ZSNOTEXT="文字：除了商品包装上原有的字，画面里不出现别的字、标志和水印。书页和杂志上的字虚到读不出来。";
+const ZSWITHTEXT="其他文字：除了商品包装上原有的字和上面写到的标题，不加别的字、标志和水印。书页和杂志上的字虚到读不出来。内容只写感受，不写功效、价格和销量。";
+// 名称、一句话、适合、布景、标题设计、换个角度时的机位
+const SETS=[
+ ["草地野餐", "格纹布、藤篮和野花，晴天的好心情", "茶、零食、饮料", "地方：春天上午的草地，远处有一小片开着的野花，虚成彩色的小点。\n台面：一块洗过很多次的奶黄色格纹棉布铺在草上，布面有自然的褶，布边压着几根草。\n布景道具：右后方一只掀开盖子的藤编野餐篮，只拍到半只；左前方叠着一小块钩花白布。\n摆法：商品立在格纹布上，稍微偏左。藤篮最高，商品其次，小东西散在前面。\n光：上午的太阳从左后方照过来，商品边缘有一圈亮边，影子短而清楚，落向右前方。\n机位：站着往下看，大约俯拍 35 度，离得近。\n颜色：奶黄、草绿、藤棕。", "画面上方的草地里写一行白色手写字，像用粉笔随手写的，笔画圆，字与字高低略有跳动，字宽约占画面一半。", "蹲到草地的高度平着拍，前景有几根虚掉的草尖，远处是天空和虚掉的野花。"],
+ ["树影石桌", "石头圆桌和满桌树影，夏天院子里的凉意", "护肤、香水、饮料", "地方：夏天中午的院子，桌子外面是一片深绿的灌木。\n台面：一张米白色洞石圆桌，桌边在画面里切出一道大弧线。石面有天然的小孔和浅划痕，留着几滴水。\n布景道具：商品下面垫着一片刚摘的大叶子；一根带叶的枝条从左上角伸进来。\n摆法：能躺的商品侧躺在叶子上，头稍微枕高；会洒的商品立着。旁边留一大块空的石面。\n光：强烈的阳光穿过树叶，石面上满是晃动的圆光斑和叶影，最亮的一块光刚好落在商品上。\n机位：斜上方约 60 度往下拍。\n颜色：米白、嫩绿、深绿。", "空的石面上竖着写一行细长的墨绿色宋体字，字距拉开，叶影从字上面掠过，像印在石头上。", "蹲低到桌面高度平着拍，圆桌边缘成一条线，身后的灌木虚成一片绿。"],
+ ["海边日光", "白亚麻、礁石和波光，像假期最后一个下午", "防晒、饮料、穿搭", "地方：海边的礁石平台，身后是整片海，低低的太阳让海面全是亮点。\n台面：粗糙的礁石上搭着一块没熨过的白色亚麻布，一角被海风掀起。\n布景道具：左侧露出一段草帽的帽檐；两三颗被海水磨圆的石子压住布角。\n摆法：商品稳稳立在布上，偏右，身后正对着最亮的一片波光。\n光：傍晚前的太阳从右后方来，又硬又暖，商品左前方拖着一条长而清楚的影子，正面有白布反上来的柔光。\n机位：和商品一样高，平视，海平线在画面上方三分之一处，是平的。\n颜色：海蓝、沙白、暖橙。", "天空里写一行深蓝色手写英文或中文，笔画连着，像明信片上签的名字，倾斜一点。", "从正上方往下拍白布和礁石，商品平躺，海水的白沫从画面一角漫进来。"],
+ ["床边清晨", "揉皱的床单、旧书和窗光，安静的周末", "香水、护肤、饰品", "地方：刚掀开被子的床上，清晨，拉着白纱窗帘。\n台面：灰白色亚麻床单，褶皱很深，一层一层。\n布景道具：两本叠着的旧书，书角磨毛了，商品就放在书上；一只空的细脚玻璃杯斜倒在布褶里。\n摆法：商品偏画面中下，书稍微转个角度，上方留着大片床单。\n光：阴天清晨的窗光从左边进来，很柔，几乎没有硬影，布褶里有深深浅浅的灰。\n机位：跪在床边，斜着往下约 45 度，画面可以歪一点点。\n颜色：灰白、奶白，整张很淡，商品是颜色最浓的一处。", "上方的床单处写一行很小的灰色衬线字，字距松，像杂志内页的标题，安静不抢眼。", "蹲到床沿的高度平视，床单的褶在前面虚成一片，纱帘在后面透着光。"],
+ ["早餐台面", "旧砧板、条纹布和窗格影子，早上八点", "食品、纸巾、小家电", "地方：一间住着人的厨房，墙上是奶白色手工瓷砖，每块颜色略有深浅。\n台面：浅色木台面，有刀痕和水杯印。\n布景道具：一块用旧的小砧板，上面有几粒面包屑；一条蓝白条纹棉布随手搭在台边，垂下来一角。\n摆法：商品立在砧板旁边，条纹布挨着它，后面留出干净的瓷砖墙。\n光：早上的太阳从右边窗户进来，窗格的影子斜斜落在瓷砖墙上，商品右侧很亮，左侧有清楚的影子。\n机位：比台面高一点点，略微往下看。\n颜色：奶白、浅木色、一点蓝。", "瓷砖墙上写一行番茄红色的手写字，像用油性笔写在冰箱便条上，笔画粗细不匀，轻松可爱。", "从正上方往下拍台面，砧板、条纹布和商品排成斜斜的一条线。"],
+ ["傍晚书桌", "深木桌和一道落日，光正好落在它身上", "数码、文具、咖啡", "地方：靠窗的书桌，太阳快落下去，屋里没开灯。\n台面：深胡桃木桌面，木纹清楚，有使用多年的油亮。\n布景道具：一本摊开的厚杂志压在商品后面；远处一只白瓷咖啡杯，虚掉。\n摆法：商品靠近镜头，放在杂志边上，稍微转个角度，露出侧面。\n光：落日很低，从百叶窗缝里漏进来，桌上是一条条橘色光带，有一条正好横过商品正面。其他地方沉在暗里，还看得见木纹。\n机位：坐着时眼睛的高度，镜头很近，焦点在商品正面。\n颜色：胡桃棕、琥珀橙、深黑。", "暗处写一行米白色细宋体，字小、字距大，有一两个字刚好被光带照亮，颜色变成橘色。", "从商品侧面平着拍，光带从背后穿过来，轮廓发亮，正面用桌上的反光补亮。"],
+ ["水面花瓣", "浅水、石头和白花，刚洗完澡的清爽", "洗护、护肤、香皂", "地方：一池清浅的温水，能看见池底淡淡的波光。\n台面：一块刚露出水面的米色大石头，表面湿润，边缘有细小的气泡。\n布景道具：两朵白色山茶浮在水上，一朵靠着石头；几片花瓣散开，漂向画面边缘。\n摆法：商品斜躺在石头上，瓶身挂着细水珠。怕水的商品（纸品、数码）立在石头上铺好的干毛巾上，不沾水。\n光：明亮的太阳从左上方照下来，水面有流动的光网，商品透明的地方透着光。\n机位：斜上方约 70 度往下拍，水面占满背景。\n颜色：浅青、瓷白、米色。", "水面空的地方写一行白色细手写体，字像浮在水上，水纹从笔画底下穿过，边缘有一点被水晃动的感觉。", "贴着水面平视，石头和商品有清楚的倒影，远处的花虚成白点。"],
+ ["红丝绒幕", "垂下来的厚幕布和红果子，复古又隆重", "礼盒、彩妆、酒", "地方：小剧场后台一样的角落，背景墙是暗赭红色。\n台面：红棕色木桌，桌上一块矮矮的粗石墩。\n布景道具：一大幅酒红色丝绒从左上角斜着垂下来，堆在桌面上，褶子又厚又深。\n摆法：商品放在石墩上，丝绒的一角绕到它脚边。\n光：一盏硬灯从右前方照来，丝绒的褶有很深的明暗，商品右侧有一道干净的高光，影子落在左边幕布上。\n机位：比桌面略高，稍微往下看。\n颜色：全画面都是深浅不同的红和棕，商品保持本来的颜色，从里面跳出来。", "右上方空墙处写一行金棕色的老式衬线字，粗细对比大，像旧戏票上的字，字号不大，压得住。", "凑近丝绒平视，前面有一道虚掉的红色布褶，商品从布褶后面露出来。"],
+ ["墨绿果盘", "丝绒桌布、高脚盘和葡萄，像一幅老静物画", "食品、酒、餐具", "地方：橄榄绿色的旧墙前面，墙面有细细的刷痕。\n台面：一张小桌，墨绿色丝绒桌布垂到桌边以下，折出几道深褶。\n布景道具：一只白瓷高脚盘，堆着葡萄和无花果，有一串葡萄垂到桌布上；商品垫在一只倒扣的旧木盒上。\n摆法：高脚盘在右后方最高，商品在左前方，东西由高到低往左下走。\n光：左边一扇小窗的侧光，商品左侧明亮，右半边慢慢沉到暗里，葡萄有半透明的亮边。像荷兰老静物画的光，质感仍然是照片。\n机位：正面平视，桌沿是水平的。\n颜色：墨绿、橄榄绿、熟果子的紫红。", "左上方墙面写一行淡金色花体英文或小楷，笔画细，像画框下面的铭牌，只占很小一块。", "从正上方往下拍丝绒桌布，商品平放在中间，葡萄和切开的无花果围在两边。"],
+ ["枯枝陶器", "老木墩、石板和一枝花，东方的安静", "茶、滋补品、礼盒", "地方：茶褐色手工纸墙前面，墙面颜色从中间往外慢慢变深。\n台面：一块粗糙的石板，架在一截裂开的老木墩上。\n布景道具：一根弯曲的细枯枝从右后方往上长，枝头开着几朵小花；一只粗陶小碗斜放着，里面的东西撒出来一点。\n摆法：商品立在石板上，偏左下。右上方三分之一只有枯枝和墙，留空。\n光：一盏灯从左上方照来，墙上有一团柔和的光晕，枯枝的影子淡淡落在墙上。\n机位：平视，镜头和石板一样高。\n颜色：茶褐、赭石、暗金。", "右上方留空处竖着写两行小字，用瘦长的行楷，墨色淡，像题在画上的落款，不加印章。", "从斜上方约 45 度往下拍，看见石板的裂纹和陶碗里面，枯枝从画面一角斜穿过去。"],
+ ["粗麻俯拍", "毛边麻布、牛皮纸和麻绳，手工的温度", "香氛、皮具、文具", "地方：一块泥土色的粗糙背板，铺满整个画面。\n台面：背板上斜铺一块毛边粗麻布，线头散着；上面叠一张揉皱过的牛皮纸。\n布景道具：一小卷麻绳，绳头松开，从商品旁边绕过去；一片干透的大叶子，边缘卷起。\n摆法：商品平躺在牛皮纸上，转大约 15 度。几层材料一层比一层小，都不对齐。\n光：很低的侧光从左边贴着表面扫过来，麻布的纹理和纸的折痕都有细细的影子。\n机位：正上方垂直往下拍，所有东西都平躺着。\n颜色：泥棕、麻色、焦糖色。", "牛皮纸空的地方写一行深棕色字，像用旧印章蘸墨盖上去的，墨有浓有淡，边缘缺一点。", "贴着台面平视，麻布的毛边在前面虚掉，商品立起来，靠在麻绳卷上。"],
+ ["黑桌闪光", "黑桌面和相机直闪，像随手拍的潮流杂志", "数码、饰品、彩妆", "地方：晚上，一张黑色哑光桌面铺满画面。\n台面：黑桌面有一点点灰尘和指印，看得出是真的桌子。\n布景道具：一只装了一点水的透明玻璃杯；一张没有画面的空白拍立得相纸。\n摆法：商品在中间，小物散在四周，彼此隔开一点，有两样被画面边缘切掉。\n光：相机上的闪光灯直接打过来，商品很亮，反光干脆，影子又短又黑，紧贴着物体。四角自然变暗。\n机位：斜上方约 75 度往下拍，像站着用小相机随手按的。\n颜色：黑、银、透明，只留一样亮颜色。", "画面下方写一行亮白色的小号无衬线字，字距宽，像相机打在照片上的日期，不写数字。", "把商品拿到镜头前很近的地方平着拍，闪光灯照亮它，身后全黑，只剩玻璃杯的一点反光。"]];
+const ZSSHOTS=[
+ ["手里拿着", "接着刚才那张图，再拍一张同一组的照片。布景、光线、颜色和商品都不变，只换拍法。\n画面：一只手从右下角伸进来，自然地拿着商品，手势就是平时用它的样子。商品正面朝镜头，比上一张更近，约占画面高度的六成。布景在后面虚下去，还认得出是同一个地方。\n手：只有一只手，五根手指完整，大小和商品的真实尺寸对得上，皮肤有纹理，指甲干净不涂色，手指不挡住包装上的字。"],
+ ["正在用", "接着刚才那张图，再拍一张同一组的照片。布景、光线、颜色和商品都不变，只换拍法。\n画面：拍下商品正在被使用的那一秒。先想清楚它平时怎么用，再决定是打开、倒出、挤出、抽出、戴上还是放在手边。动作要合理，内容物的颜色和状态只画实拍照里看得出来的。\n如果有手，只出现一只，手指完整，动作放松。旁边的道具跟着变一点，比如杯子动过位置、布多了一道褶。"],
+ ["换个角度", "接着刚才那张图，再拍一张同一组的照片。布景、光线、颜色和商品都不变，只换机位。\n机位：【角度】\n道具换一下位置和多少，和上一张不重复，商品仍然最清楚。"],
+ ["贴近细节", "接着刚才那张图，再拍一张同一组的照片。布景、光线、颜色和商品都不变，只换拍法。\n画面：镜头贴到很近，只拍商品最好看的一处，比如材质、瓶口、边缘、纹理或包装上的图案，占满画面大半。旁边只露出一样道具的一角。\n焦点落在这一处，看得见真实的表面细节：纤维、磨砂颗粒、水珠或反光。画面里露出的包装文字按实拍照逐字还原，拿不准的让它自然虚掉。"]];
+const ZSSHOTTAIL="商品还原：外形、比例、颜色、零件数量和包装上的字、图案，都和我最开始上传的实拍照一致。\n文字：画面里不加标题、别的字、标志和水印。";
+const ZSFIX=[
+ ["太像 AI，太干净", "保持构图和商品不变，让画面更像真实照片：台面加上细小的划痕、灰尘和碎屑，布褶更随意，去掉塑料一样的光滑感，光有明有暗，颜色降低一点饱和度。"],
+ ["道具太多，抢了商品", "拿掉离商品最远的两样道具，剩下的调暗、调虚一点，让人先看到商品。其他画面保持不变。"],
+ ["商品像贴上去的", "商品的外形和文字不变，只调整它和环境的关系：受光方向和道具一致，底部有紧贴台面的深色影子，侧面映出一点周围的颜色，边缘不留白边。"],
+ ["素材和商品不搭", "把【不搭的东西】换成【想要的东西】，大小和位置不变，光线和影子跟着布景走。其他画面保持不变。"],
+ ["包装上的字错了", "只修改商品，对照我上传的实拍照，逐字恢复文字和图案的形状、位置，其他画面保持不变。"]];
+// 素材库：类别、商品名关键词、素材
+const ZSKINDS=[
+ ["茶和滋补品", "参|枸杞|黄精|燕窝|阿胶|茶(?!杯|具|几)|养生|滋补|原浆|蜂蜜|桂圆|红枣", ["几片切开的干人参", "一小把散开的枸杞", "半碗冒着热气的茶汤", "剥开一半的桂圆", "竹茶则里盛着茶叶", "一只有茶渍的陶杯", "几块掰碎的冰糖", "木勺里的蜂蜜正往下滴"]],
+ ["饮料和酒", "汁|饮料|汽水|苏打|气泡|牛奶|酸奶|豆浆|酒|可乐|饮|矿泉水", ["切开的橙子，切面有汁水", "带水珠的柠檬和一片柠檬角", "装着大冰块的玻璃杯", "洗好的葡萄", "拧下来的瓶盖", "一枝新鲜薄荷", "切开的水蜜桃", "吸管和几滴洒出来的饮料"]],
+ ["零食、甜点和咖啡", "咖啡|蛋糕|面包|饼|糖|巧克力|零食|坚果|糕|薯片|冰淇淋|冰激凌|月饼", ["掰开的饼干和碎屑", "咬了一口的面包", "撒出来的咖啡豆", "一小碟海盐", "掰断的巧克力，断面朝上", "剥开壳的坚果", "沾着奶泡的咖啡勺", "揉皱的烘焙油纸"]],
+ ["洗护", "洗发|沐浴|洗手|香皂|肥皂|洗面|牙膏|护发|洗衣|洗洁", ["拧过水的白毛巾", "切开的柑橘", "一只木柄毛刷", "一小团细密的泡沫", "一枝桉树叶", "天然海绵", "木梳", "刚用过的香皂，边角变圆"]],
+ ["护肤和彩妆", "霜|乳|精华|面膜|口红|唇|粉底|眼影|腮红|防晒|护肤|眉|眼线|化妆|爽肤", ["一抹膏体的质地", "带水珠的绿叶", "一面小圆镜，映着窗光", "用过的化妆棉", "一条缎面丝带", "切开的黄瓜片", "散落的花瓣", "旧银色的小托盘"]],
+ ["香水和香薰", "香水|香薰|蜡烛|香氛|线香|精油|扩香", ["一枝带叶的白花", "刚吹灭的火柴，还有一缕烟", "剥下来的柑橘皮", "一小把干薰衣草", "折过的信纸，上面没有字", "几粒胡椒和一段肉桂", "一串珍珠项链", "半截燃着的白蜡烛"]],
+ ["数码和小家电", "耳机|充电|手机|音箱|键盘|鼠标|相机|风扇|平板|电脑|数码|加湿|数据线|手表|音响", ["随意绕起的白色有线耳机", "一颗玻璃弹珠", "一串旧钥匙", "翻开的杂志", "一卷胶片", "一副细框眼镜", "喝了一半的冰美式", "一只银色打火机"]],
+ ["文具和书", "笔|本子|笔记本|文具|贴纸|胶带|书(?!包)|橡皮|手账", ["一张撕下来的空白便签", "削铅笔留下的木屑", "一枚黄铜回形针", "用掉一半的胶带", "一片夹在纸里的干叶子", "一杯凉掉的茶", "一把旧铁尺", "卷起来的画纸"]],
+ ["饰品和穿搭", "戒指|项链|耳环|耳钉|手链|手串|手镯|眼镜|包|帽|鞋|衣|裙|围巾|袜|裤|外套|发夹", ["一片卷边的干叶子", "一块断面粗糙的石膏", "一段缎面布料", "一只半开的贝壳", "一面老银镜", "一朵快要开败的花", "一张没有字的吊牌", "搭在旁边的针织衫"]],
+ ["纸巾和家居日用", "纸|巾|杯|碗|盘|锅|收纳|灯|枕|清洁|餐具|茶具|垃圾袋", ["洗好的草莓，有几颗滚出来", "咬了一口的吐司", "几滴洒出来的咖啡", "一枝插在水杯里的绿叶", "一条用旧的棉布", "木勺和木叉", "切了一半的柠檬", "一本扣着的书"]],
+ ["花束和绿植", "花束|鲜花|绿植|盆栽|花", ["一把旧剪刀和剪下的花茎", "松开的丝带", "揉皱的牛皮纸", "装了半瓶水的玻璃瓶", "掉落的几片花瓣", "一只铁皮喷壶", "沾着土的小陶盆", "一双棉线手套"]],
+ ["母婴和宠物", "婴|宝宝|奶瓶|玩具|猫|狗|宠物|儿童", ["几块原木积木", "一条棉纱小方巾", "一双很小的袜子", "一本翻开的图画书", "一只布兔子，只露出耳朵", "洗好的蓝莓", "一颗毛线球", "散落的几片小饼干"]]];
+// 种草图：十二套布景的示意小图，每套放一件不同的商品和它的素材
+const zsArt=(()=>{const {L,T,R}=sxKit;
+ const G=(id,stops,o='x2="0" y2="1"')=>`<linearGradient id="${id}" ${o}>${stops.map(([p,c,a=1])=>`<stop offset="${p}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+ const RG=(id,stops,o='')=>`<radialGradient id="${id}" ${o}>${stops.map(([p,c,a=1])=>`<stop offset="${p}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;
+ const P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,Q=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+ const E=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`;
+ const blur=(s,k=3,o=1)=>`<g filter="url(#zsB${k})" opacity="${o}">${s}</g>`;
+ const leaf=(x,y,a,k,c)=>P('M0 0Q10-11 26-2Q12 9 0 0Z',c,`transform="translate(${x} ${y}) rotate(${a}) scale(${k})"`);
+ const twig=(x,y,a,k,c)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${Q('M0 0Q30-8 70 4',c,1.6)}${leaf(8,-2,-50,.8,c)+leaf(18,-3,40,.8,c)+leaf(30,-4,-45,.9,c)+leaf(40,-3,38,.8,c)+leaf(52,0,-40,.8,c)+leaf(66,3,5,.9,c)}</g>`;
+ const flower=(x,y,k,c='#fffaf0',m='#e9b23c',n=5)=>`<g transform="translate(${x} ${y}) scale(${k})">${[...Array(n)].map((_,i)=>E(0,-6,4.4,6.5,c,`transform="rotate(${i*360/n+10})" stroke="#0001" stroke-width=".6"`)).join('')}<circle r="2.800" fill="${m}"/></g>`;
+ const grapes=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${[[0,0],[7,-1],[14,1],[3,6],[10,6],[17,7],[6,12],[13,13],[9,19],[15,19],[12,25]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4.600" fill="#6d2f52"/><circle cx="${a-1.500}" cy="${b-1.600}" r="1.300" fill="#e2a9c2" opacity=".8"/>`).join('')}</g>`;
+ const apple=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#zsAp)"/>`+Q(`M${x} ${y-r*.8}q1-4 3-5`,'#3c2015',1.2);
+ const half=(x,y,r)=>E(x,y,r,r*.82,'#8f1d1b')+E(x,y,r*.88,r*.7,'#f7e6c4')+E(x-r*.15,y,r*.1,r*.2,'#5b2c17')+E(x+r*.15,y,r*.1,r*.2,'#5b2c17');
+ // 商品：[轮廓, 画法]，都画在以 (0,0) 为中心、底边在 y=46 的框里
+ const box=(x,y,w,h,r=2)=>`M${x+r} ${y}h${w-2*r}q${r} 0 ${r} ${r}v${h-2*r}q0 ${r}-${r} ${r}h${2*r-w}q-${r} 0-${r}-${r}v${2*r-h}q0-${r} ${r}-${r}z`;
+ const line=(x1,y1,x2,c,w=1.4)=>Q(`M${x1} ${y1}H${x2}`,c,w);
+ const shine=(x,y,h,o=.45,w=2)=>Q(`M${x} ${y}v${h}`,'#fff',w,`opacity="${o}"`);
+ const GOODS={
+  tea:[box(-18,-36,36,82,3),P(box(-18,-36,36,82,3),'#d3e2c0')+R('#0001',8,-22,10,66)+P(box(-19,-38,38,17,3),'#3f7a55')+R('#0002',9,-37,10,15)+Q('M0 24Q-14 14-8 0Q4-14 8 2Q10 16 0 24M0 24V-6M0 12L-7 5M0 8L6 0','#3f7a55',1.4)+line(-9,33,9,'#b98c3d')+line(-6,37,6,'#b98c3d')+shine(-13,-14,52,.8)],
+  perfume:[box(-20,-12,40,58,5),R('#c9ccc8',-6,-22,12,12)+P(box(-10,-44,20,24,3),'#dfe2dc')+shine(-5,-40,16,.9)+P(box(-20,-12,40,58,5),'#8fbf86')+P(box(-15,-3,30,44,3),'#b9dca6')+R('#fdfcf4',-10,10,20,18)+line(-6,17,6,'#4d6b48')+line(-4,22,4,'#4d6b48')+shine(-16,-6,46,.7)],
+  sun:[`M-17-44H17L13 30H-13Z${box(-11,28,22,18,2)}`,P('M-17-44H17L13 30H-13Z','#fff7e4')+R('#e8e0cc',-17,-44,34,5)+P(box(-11,28,22,18,2),'#f39a2d')+`<circle cx="0" cy="-14" r="8" fill="#f7b733"/>`+Q('M-13 6q6-6 13 0t12 0M-12 13q6-6 12 0t11 0','#3d8fb3',2)+shine(-11,-34,56,.9)],
+  candle:[box(-21,-4,42,50,4),P('M0-40Q9-26 0-18Q-9-26 0-40Z','#ffc04d')+P('M0-32Q4-25 0-20Q-4-25 0-32Z','#fff3c4')+Q('M0-18V-6','#3a2c22',1.4)+P(box(-21,-4,42,50,4),'#8a4f22')+E(0,-3,20,4,'#f3e2c2')+R('#fbf5e8',-13,14,26,19)+line(-8,21,8,'#6b4a2b')+line(-5,27,5,'#6b4a2b')+shine(-16,4,36,.5)],
+  tissue:[box(-34,6,68,40,3),P('M-14 8Q-22-20-8-18Q0-40 8-20Q22-26 15 8Z','#fff')+Q('M-6 6Q-8-10 0-20M6 6Q12-6 8-16','#d5dbe0',1.2)+P(box(-34,6,68,40,3),'#7fb2cf')+R('#0001',18,6,16,40)+E(0,8,17,3,'#4e86a6')+[[-22,20],[-6,30],[12,22],[24,36],[-26,38],[4,40]].map(([x,y])=>E(x,y,3.4,2.2,'#fff',`transform="rotate(${x*3} ${x} ${y})" opacity=".85"`)).join('')],
+  radio:[box(-42,0,84,46,4),P(box(-42,0,84,46,4),'#7b4420')+Q('M-40 10H40M-40 38H40','#5c3014',.8)+P(box(-37,5,74,36,2),'#eadbb8')+`<circle cx="-17" cy="23" r="14" fill="#6b5236"/>`+[...Array(5)].map((_,i)=>Q(`M-28 ${15+i*4}H-6`,'#b69a6a',1)).join('')+`<circle cx="19" cy="21" r="12" fill="#ffc861"/><circle cx="19" cy="21" r="7" fill="#7b4420"/>`+Q('M19 21L24 16','#fff',1.4)+E(6,38,2,2,'#7b4420')+E(32,38,2,2,'#7b4420')],
+  wash:[`${box(-18,-12,36,58,5)}M-5-24H5V-10H-5ZM-20-34H8V-24H-20Z`,Q('M0-10V-30','#e9efe9',4)+P('M-20-36H6Q10-36 10-30V-26H-8Q-14-26-20-30Z','#f5f8f3')+R('#f5f8f3',-8,-20,16,10)+P(box(-18,-12,36,58,5),'#e7c86a')+P(box(-18,-12,36,58,5),'#fff','opacity=".18"')+R('#fffdf4',-12,6,24,26)+line(-7,14,7,'#6d7f4a')+line(-7,20,7,'#6d7f4a')+line(-7,26,2,'#6d7f4a')+shine(-14,-4,42,.8)],
+  lip:[box(-13,-40,26,86,2),P('M-8-14V-34Q4-50 8-40V-14Z','#c4182f')+P('M-8-34Q4-50 8-40Q0-34-8-34Z','#e8566a')+R('#f0d28a',-10,-16,20,20)+shine(-6,-14,16,.8)+P(box(-13,3,26,43,2),'#1c1414')+R('#d9a94a',-13,3,26,4)+shine(-8,12,28,.5)+line(-4,30,6,'#d9a94a',1)],
+  wine:[`M-5-60H5V-26Q14-20 14-8V46H-14V-8Q-14-20-5-26Z`,P('M-5-60H5V-26Q14-20 14-8V42Q14 46 10 46H-10Q-14 46-14 42V-8Q-14-20-5-26Z','#2a1016')+R('#8d1f2d',-5.5,-60,11,20)+R('#f3e8cd',-14,4,28,28)+line(-8,12,8,'#8d1f2d',1.6)+line(-8,18,8,'#77685a',1)+line(-5,24,5,'#77685a',1)+shine(-9,-10,10,.5)+shine(-9,36,6,.5)],
+  gift:[box(-24,-32,48,78,1),P(box(-24,-32,48,78,1),'#8e2b22')+R('#0002',14,-32,10,78)+R('#5e1711',-24,-10,48,2)+R('#f1dfb6',-8,-22,16,52)+[-14,-5,4,13].map(y=>Q(`M-3 ${y}h6M0 ${y-2}v6`,'#5e1711',1.3)).join('')+Q('M-22 38Q-16 26-20 14M20 38Q14 26 20 8M-22 30l5-4M20 24l-5-4','#d9a94a',1)],
+  book:[box(-30,-42,60,84,3),P(box(-30,-42,60,84,3),'#2f5a48')+R('#1f4233',-30,-42,9,84)+R('#f1e8d2',28,-39,3,78)+R('#17332a',16,-42,4,84)+P(box(-12,-22,20,12,1),'#c99a4a')+line(-8,-16,4,'#6a4a18',1)+Q('M-18-38V38','#4f7f6a',.7,'stroke-dasharray="2 2"')],
+  cam:[box(-38,-22,76,50,5),R('#8b8f94',-26,-29,18,8)+R('#c33a2f',12,-27,10,6)+P(box(-38,-22,76,50,5),'#d9dce0')+R('#2a2c30',-38,-8,76,22)+`<circle cx="4" cy="3" r="20" fill="#aeb3b9"/><circle cx="4" cy="3" r="16" fill="#17181b"/><circle cx="4" cy="3" r="10" fill="#33405a"/><circle cx="0" cy="-1" r="3" fill="#fff" opacity=".85"/>`+P(box(-33,-18,14,8,1),'#fff8d8')+shine(32,-17,40,.7,1.4)],
+ };
+ const at=(s,x,y,k,a)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${s}</g>`;
+ const I=(n,x,y,k=1,a=0)=>at(GOODS[n][1],x,y,k,a),sd=(n,x,y,k,a,c,o)=>at(P(GOODS[n][0],c),x,y,k,a).replace('<g ',`<g opacity="${o}" `);
+ // 各商品自己的素材
+ const cup=(x,y,k)=>at(E(0,10,17,4,'#d8d0bf')+P('M-12-6H12Q12 9 0 9T-12-6Z','#fffdf6')+E(0,-6,12,3.6,'#f1ead9')+E(0,-5.600,10,2.700,'#c47a2a'),x,y,k,0),date=(x,y,a)=>E(x,y,6,4,'#8a2418',`transform="rotate(${a} ${x} ${y})"`)+Q(`M${x-3} ${y-1}q3-2 5 0`,'#c65a44',.9);
+ const shell=(x,y,k,a=0)=>at(P('M0 9Q-14 2-11-7Q0-15 11-7Q14 2 0 9Z','#f7dcc6')+Q('M0 8L-8-7M0 8L-3-10M0 8L3-10M0 8L8-7','#d9a78a',1),x,y,k,a);
+ const berry=(x,y,k,a=0)=>at(P('M0 10Q-10 2-8-5Q0-10 8-5Q10 2 0 10Z','#d8303a')+[[-3,-1],[3,-1],[0,4]].map(([a,b])=>E(a,b,.7,1,'#ffe3a0')).join('')+P('M-7-6L0-10L7-6L2-4L0-7L-2-4Z','#4f8a3c'),x,y,k,a);
+ const fig=(x,y,r)=>E(x,y,r,r,'#5a2b4d')+E(x,y,r*.84,r*.84,'#f1dcc6')+E(x,y,r*.6,r*.62,'#c04a5c')+[0,1,2,3,4].map(i=>E(x+Math.cos(i*1.3)*r*.32,y+Math.sin(i*1.3)*r*.32,.8,.8,'#ffe9b8')).join('');
+ const defs=G('zsGr',[[0,'#bcd58a'],[.4,'#8db95c'],[1,'#5f9440']])+G('zsSea',[[0,'#bfe0ea'],[.33,'#e8f1ea'],[.335,'#4c97b5'],[.75,'#2d6f94']])+G('zsLin',[[0,'#ffffff'],[1,'#d8d3c8']])
+  +G('zsWood',[[0,'#d9b98c'],[1,'#c39d6b']])+G('zsDk',[[0,'#1d110b'],[.5,'#4a2917'],[1,'#2a160d']])+G('zsRed',[[0,'#3a0810'],[.12,'#8d1726'],[.22,'#4c0b16'],[.36,'#a3202e'],[.5,'#4a0a14'],[.64,'#94192a'],[.8,'#3f0912'],[1,'#7a1423']],'')
+  +G('zsVel',[[0,'#0f2a20'],[.15,'#2b5a45'],[.3,'#123327'],[.48,'#336650'],[.62,'#10291f'],[.8,'#25503d'],[1,'#0d231a']],'')+G('zsSd',[[0,'#000',0],[.45,'#000',0],[1,'#0a0d06',.75]],'')
+  +RG('zsTea',[[0,'#d8b98d'],[.6,'#a47e52'],[1,'#5d4029']],'cx=".45" cy=".35" r=".85"')+RG('zsFl',[[0,'#4b4b4e'],[.5,'#1d1d1f'],[1,'#070708']],'cx=".5" cy=".5" r=".7"')+RG('zsAp',[[0,'#e2604c'],[.6,'#a92323'],[1,'#5a0d12']],'cx=".35" cy=".3" r=".8"')
+  +`<filter id="zsB1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter><filter id="zsB3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.600"/></filter>
+  <pattern id="zsGing" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-14) rotate(6)"><path d="M0 0h14v14H0z" fill="#fff6d8"/><path d="M0 0h7v14H0zM0 0h14v7H0z" fill="#efc658" opacity=".5"/></pattern>
+  <pattern id="zsWic" width="8" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h8v6H0z" fill="#b57b3d"/><path d="M0 1.500h4M4 4.500h4" stroke="#e3b473" stroke-width="2"/><path d="M4 0v3M0 3v3" stroke="#7b4d20" stroke-width=".8"/></pattern>
+  <pattern id="zsTile" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0h26v26H0z" fill="#d8d0c0"/><rect x="1" y="1" width="24" height="24" rx="1.500" fill="#f6f0e2"/><path d="M3 3h20" stroke="#fff" opacity=".8"/></pattern>
+  <pattern id="zsJute" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4v4H0z" fill="#c9a878"/><path d="M0 1h4M1 0v4" stroke="#8f6d42" stroke-width=".7" opacity=".7"/><path d="M0 3h4M3 0v4" stroke="#ead0a4" stroke-width=".6" opacity=".7"/></pattern>
+  <pattern id="zsStr" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path d="M0 0h9v9H0z" fill="#fbf8f0"/><path d="M0 0h3.500v9H0z" fill="#5d8bb8"/></pattern>
+  <linearGradient id="zsBand" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffb35c" stop-opacity=".95"/><stop offset="1" stop-color="#ff8a2a" stop-opacity=".55"/></linearGradient>`;
+ const art=[
+ // 草地野餐
+ R('url(#zsGr)')+blur([[12,14,'#fff'],[28,22,'#f3a6bd'],[44,12,'#ffe27a'],[62,24,'#fff'],[80,12,'#f3a6bd'],[96,20,'#fff'],[112,10,'#ffe27a'],[20,34,'#ffe27a'],[52,36,'#fff']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="3.600" fill="${c}"/>`).join(''),1,.95)
+  +Q('M8 60l3-10M18 58l1-9M34 56l4-9M52 58l1-10','#4e8434',1.4)+P('M-4 82L104 58 156 92V204H-4Z','url(#zsGing)')+P('M30 76Q40 130 20 204L46 204Q52 130 44 73Z','#fff','opacity=".28"')+P('M104 66Q92 130 118 204H130Q106 130 112 70Z','#a87d1c','opacity=".16"')
+  +Q('M88 76Q92 20 128 22T168 60','#8a5626',5)+Q('M88 76Q92 20 128 22T168 60','#d29c58',2)+P('M82 74H156V128H90Q84 128 84 120Z','url(#zsWic)')+P('M80 70H156V80H80Z','#8a5626')+P('M80 66L150 40 158 52 88 74Z','url(#zsWic)','opacity=".95"')
+  +blur(sd('tea',78,140,.98,14,'#5a4310',.5),1)+I('tea',62,126,1.08)+cup(110,160,1.1)+date(82,184,20)+date(98,188,-30)+date(24,158,50)+P('M4 176Q20 168 34 178T30 196H4Z','#fffdf4','stroke="#e6dcc0" stroke-dasharray="1.500 1.500"')+L(120,184,20,.8),
+ // 树影石桌
+ R('#1f3d26')+blur(leaf(4,10,30,1.6,'#4c7f3f')+leaf(50,6,10,1.8,'#39683a')+leaf(100,14,40,1.6,'#5d9147')+leaf(130,4,80,1.6,'#39683a'),3)+E(86,128,112,96,'#b9ad95')+E(86,124,112,95,'#efe8d8')
+  +[[30,80],[52,64],[110,60],[128,96],[34,140],[22,112],[96,184],[124,168],[60,178],[118,130]].map(([x,y],i)=>E(x,y,2+i%3,1.2,'#cfc3aa')).join('')
+  +blur(twig(-6,66,18,1.5,'#4b5a45')+twig(150,60,150,1.3,'#4b5a45')+twig(30,196,-30,1.4,'#4b5a45')+twig(96,176,-10,1.1,'#4b5a45'),3,.5)+blur([[82,84,13],[62,116,9],[108,112,10],[46,90,6],[118,150,8],[78,156,8]].map(([x,y,r])=>E(x,y,r,r*.8,'#fffbe6')).join(''),3,.95)
+  +blur(leaf(38,136,-14,3.4,'#26401f'),1,.4)+leaf(36,130,-14,3.4,'#69a04a')+Q('M38 129L118 108','#a9cf83',1)+blur(sd('perfume',84,124,1.05,62,'#2f3a24',.5),1)+I('perfume',80,116,1.05,62)+twig(-8,14,24,1.05,'#6da652')+flower(118,164,1.2)+E(30,164,2.6,2,'#fff')+E(38,170,1.6,1.2,'#fff'),
+ // 海边日光
+ R('url(#zsSea)')+blur([...Array(34)].map((_,i)=>E(70+Math.sin(i*2.3)*(12+i),70+i*1.7,3+i%4,.9,'#fff8dc')).join(''),1,.95)+`<circle cx="104" cy="22" r="9" fill="#fff6d2"/>`+blur(`<circle cx="104" cy="22" r="16" fill="#fff0b8"/>`,3,.7)
+  +P('M-4 138L18 128 40 134 74 126 112 132 156 122V204H-4Z','#7c6651')+P('M-4 156L30 150 60 160 100 150 156 158V204H-4Z','#5d4a3a')+P('M10 146Q60 128 142 136L150 156Q132 162 128 190 118 176 104 192 90 172 70 188 52 176 36 194 30 172 6 178 16 160 10 146Z','url(#zsLin)')+Q('M40 146Q50 160 44 182M74 142Q82 160 78 178M112 140Q112 160 118 178','#bdb6a6',1.4)
+  +P('M88 158L20 178 28 184 100 164Z','#5d5648','opacity=".4"')+I('sun',94,112,1.05,-3)+E(2,152,34,11,'#d8b06a')+Q('M-10 146Q16 140 33 152M-10 151Q14 146 30 156','#a57c3a',1)+P('M-6 146Q-2 116 20 142Z','#e2bd78')+E(44,168,7,5,'#8f9490')+E(120,166,8,6,'#a5a7a0')+shell(62,158,.9,-12),
+ // 床边清晨
+ R('#dedcd8')+blur(P('M0 0H46L20 200H0Z','#fff'),3,.8)+[['M-4 40Q50 30 90 60T154 70',6],['M-4 84Q30 70 60 96T154 112',5],['M10 200Q40 150 90 168T154 150',6],['M96-4Q86 40 120 60T154 40',5],['M-4 150Q26 140 40 170T60 204',5]].map(([d,w])=>blur(Q(d,'#a9a7a3',w),3,.6)+blur(Q(d,'#fff',w*.5,'transform="translate(0 -5)"'),1,.8)).join('')
+  +`<g transform="rotate(-9 78 140)">${R('#0003',30,150,104,16)+R('#b7a58c',26,138,104,16)+R('#f1ebdd',28,141,100,10)+Q('M28 144h100M28 147h100','#cfc5b1',.6)+R('#8d9a94',34,122,94,16,'rx="1"')+R('#f1ebdd',36,125,90,10)+Q('M36 128h90M36 131h90','#cfc5b1',.6)}${P('M34 122L44 108H122L128 122Z','#a7b3ac')}</g>`
+  +blur(sd('candle',86,82,1.06,-2,'#55524d',.4),1)+I('candle',77,78,1.06,-6)+`<g transform="translate(116 172) rotate(-64)" fill="#fff5" stroke="#fff" stroke-width="1.200"><path d="M-10-26Q-12-2 0 0Q12-2 10-26Z"/><ellipse cx="0" cy="-26" rx="10" ry="3"/><path d="M0 0V24M-8 25h16"/></g>`+twig(8,182,-14,.75,'#8fa596'),
+ // 早餐台面
+ R('url(#zsTile)')+`<g opacity=".5" filter="url(#zsB1)">${P('M20-4L70-4 30 110-20 110ZM80-4L130-4 90 110 40 110Z','#ffdf9a')}</g>`+Q('M46-4L6 110M106-4L66 110M10 44H112','#d8cdb6',3,'opacity=".7"')
+  +R('url(#zsWood)',0,128,150,72)+Q('M0 140H150M0 156Q70 150 150 158M0 178Q60 184 150 176','#a9814f',.8,'opacity=".7"')+R('#0002',0,128,150,3)
+  +P('M6 150H70L62 172H-4Z','#a8703a')+P('M-4 172H62V178H-4Z','#7d4f25')+P('M14 150Q12 132 30 132T48 150V156H14Z','#c98a45')+P('M17 150Q16 136 30 136T45 150V153H17Z','#f7e3ba')+[[52,160],[56,164],[47,166],[60,159]].map(([x,y])=>E(x,y,1.3,.8,'#d9a45c')).join('')
+  +P('M150 140Q116 138 104 150L108 200H150Z','url(#zsStr)')+Q('M116 150Q122 174 118 200M134 146Q136 170 142 200','#4a6d92',1,'opacity=".4"')+blur(P('M100 170L48 166 52 156 100 158Z','#5b3d1e'),1,.4)+I('tissue',90,120,1.08)+berry(64,186,.95,-20)+berry(82,182,.8,30)+berry(20,186,.85,10),
+ // 傍晚书桌
+ R('url(#zsDk)')+R('#120a06',0,0,150,72)+blur([0,1,2,3,4].map(i=>P(`M150 ${2+i*13}L60 ${22+i*13}V${26+i*13}L150 ${8+i*13}Z`,'#ff9d3f')).join(''),1,.65)+blur(E(30,64,18,6,'#e9e2d6')+P('M14 44H46Q46 66 30 66T14 44Z','#d9d2c6')+Q('M46 48q9 0 5 9q-3 4-8 3','#d9d2c6',3),1,.75)
+  +Q('M0 96Q70 88 150 98M0 130Q60 138 150 126M0 168Q80 160 150 172','#6b3d22',1,'opacity=".7"')+P('M20 108Q56 92 84 104 112 88 150 98L150 132Q116 124 86 138 54 124 6 140Z','#cfc6b6')+Q('M84 104L86 138','#8b8172',1.4)+blur(R('#7b7365',34,108,34,12,'transform="rotate(-8 50 114)"')+Q('M96 108L140 102M98 114L142 108M98 120L142 115','#8b8172',1.4),1,.6)
+  +P('M-4 176L154 116V132L-4 196Z','url(#zsBand)','opacity=".85"')+P('M-4 146L154 92V97L-4 153Z','url(#zsBand)','opacity=".5"')+blur(sd('radio',64,150,1.26,-4,'#000',.8),3)+I('radio',76,128,1.26)+P('M23 160L129 121V141L23 180Z','#ffd08a','opacity=".4"'),
+ // 水面花瓣
+ R('#a9d3cd')+blur([...Array(9)].map((_,i)=>Q(`M-6 ${8+i*24}q20-14 40 0t40 0 40 0 44 0`,'#eefcf6',2.6,`transform="translate(${i%2*16} 0)"`)).join('')+[...Array(7)].map((_,i)=>Q(`M${4+i*24}-6q12 24-2 46t2 50-4 50 4 66`,'#eefcf6',1.6)).join(''),1,.75)
+  +blur(E(80,118,56,48,'#3f7f7a'),3,.5)+P('M26 112Q24 74 62 70T126 88 128 138 82 160 26 112Z','#b9a27e')+P('M30 108Q30 76 64 74T122 90 122 132 82 152 30 108Z','#d9c7a4')+[[44,96],[104,100],[60,140],[110,126],[52,120]].map(([x,y])=>E(x,y,3,2,'#b9a27e')).join('')
+  +blur(sd('wash',83,120,1.08,28,'#4d3f28',.55),1)+I('wash',78,113,1.08,28)+[[62,86],[88,128],[72,104],[98,140],[70,130]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.300" fill="#fff" opacity=".9"/>`).join('')+flower(28,150,1.9,'#fffdf6','#e9b23c',6)+flower(122,60,1.5,'#fffdf6','#e9b23c',6)+E(118,176,7,4,'#fffdf6','transform="rotate(20 118 176)"')+E(14,60,6,3.4,'#fffdf6','transform="rotate(-30 14 60)"')+E(60,30,6,3.6,'#fffdf6','transform="rotate(35 60 30)"')+E(144,120,7,4,'#fffdf6')+flower(92,182,.9,'#fffdf6','#e9b23c',6),
+ // 红丝绒幕
+ R('#6d2a1c')+blur(E(110,70,50,60,'#a14a30'),3,.7)+P('M-4-4H112Q96 60 40 96T-4 156Z','url(#zsRed)')+Q('M112-4Q96 60 40 96T-4 156','#d04a50',1.4,'opacity=".7"')+R('#5b2415',0,150,150,50)+Q('M0 162Q70 158 150 164M0 182Q80 186 150 180','#7f3a22',1)+P('M-4 140Q30 128 48 156T30 200H-4Z','url(#zsRed)')
+  +P('M56 146L62 136H122L128 146V172H56Z','#8d7a68')+P('M56 146L62 136H122L128 146Z','#b7a48f')+[[66,156],[84,162],[104,154],[118,164]].map(([x,y])=>E(x,y,2.6,1.6,'#6d5c4c')).join('')+blur(sd('lip',64,92,1.05,-6,'#1b0407',.8),3)+I('lip',92,94,1.05)+apple(28,170,15)+apple(128,182,12)+half(58,182,12),
+ // 墨绿果盘
+ R('#7d8053')+blur(Q('M10 20L60 10M40 40L110 30M20 70L70 62','#8f9264',5),1,.6)+R('url(#zsVel)',0,138,150,62)+P('M0 138Q40 134 76 138T150 137V145Q100 142 60 146T0 144Z','#3f7a60')
+  +P('M100 92H140Q138 104 122 105V128Q134 130 134 134H106Q106 130 118 128V105Q102 104 100 92Z','#f1ede2')+E(120,92,22,4.5,'#fffdf6')+`<circle cx="110" cy="80" r="10" fill="#8a9a3c"/><circle cx="107" cy="76" r="3" fill="#d5dd8a" opacity=".7"/>`+E(128,78,11,11,'#5a2b4d')+E(119,66,9,9.500,'#73375f')+E(116,62,2.500,2.500,'#c995b8')+Q('M119 57v-5','#4a5a2a',1.600)+grapes(126,84,1.05)+R('#6a4425',28,122,56,20)+R('#8d6036',28,122,56,4)+Q('M30 132H82','#4a2d16',.8)
+  +blur(sd('wine',68,80,.96,0,'#1f200c',.6),3)+I('wine',55,78,.96)+fig(98,154,9)+[...Array(15)].map((_,i)=>`<circle cx="${8+i*5.2}" cy="${(158+Math.sin(i*.55)*7).toFixed(1)}" r="2.300" fill="#f7f0e2"/>`).join('')+R('url(#zsSd)'),
+ // 枯枝陶器
+ R('url(#zsTea)')+blur(Q('M112 150Q128 100 98 74T118 14','#4d3520',4),3,.35)+R('#3b2617',0,176,150,24)+P('M34 152H124L116 192H44Z','#5a3a22')+Q('M52 154L56 190M70 154L66 192M92 154L96 190M108 154L104 188','#372012',2)+P('M20 146L34 138H130L138 148 126 158H28Z','#8f8272')+P('M20 146L34 138H130L138 148Z','#b8aa96')
+  +Q('M116 142Q136 104 108 80T126 24','#3f2818',4)+Q('M112 88Q90 74 84 48M118 60Q134 50 140 32M126 26l6-14','#3f2818',2.2)+flower(84,46,.8,'#fdf3e4','#c9772b')+flower(140,30,.75,'#fdf3e4','#c9772b')+flower(132,12,.7,'#fdf3e4','#c9772b')+flower(100,66,.6,'#fdf3e4','#c9772b')+`<circle cx="122" cy="44" r="2" fill="#f3dcc0"/>`
+  +blur(E(66,142,26,4,'#2a1a0e'),1,.6)+I('gift',58,97,.98)+P('M88 134Q88 148 100 148T114 136Z','#6b4a33')+E(101,135,13,3.4,'#3d2718')+[[86,146],[80,149],[90,150],[74,146],[84,152]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.700" fill="#c8322a"/>`).join(''),
+ // 粗麻俯拍
+ R('#5b3f2a')+blur([[20,30,20],[120,50,26],[60,180,24],[140,170,18]].map(([x,y,r])=>E(x,y,r,r*.7,'#7b583c')).join(''),3,.7)+`<g transform="rotate(-9 75 100)">${blur(R('#20130a',18,30,120,148),1,.5)+R('url(#zsJute)',14,26,120,146)+[...Array(24)].map((_,i)=>Q(`M${16+i*5} 172l${i%3-1} ${5+i%4*2}M${16+i*5} 26l${1-i%3} ${-4-i%3*2}`,'#d8b888',.9)).join('')}</g>`
+  +`<g transform="rotate(7 75 104)">${blur(P('M36 50L116 46 122 158 32 160Z','#3a2412'),1,.5)+P('M34 48L74 44 114 46 118 100 120 154 78 158 30 156 34 100Z','#c89a62')+Q('M34 100L118 90M74 44L80 158M40 130L116 140M50 50L70 100','#a67a44',1)+Q('M34 101L118 91M75 44L81 158','#e8c594',.7)}</g>`
+  +blur(sd('book',81,108,.98,16,'#2a170a',.65),1)+I('book',76,103,.98,16)+Q('M24 176Q60 150 40 120T34 74Q50 30 104 44T128 96','#e3c493',2)+`<g transform="translate(26 176) rotate(20)">${R('#8a5a30',-13,-12,26,24,'rx="2"')+R('#dcbc8a',-10,-9,20,18)+Q('M-10-6L10-3M-10-1L10 2M-10 4L10 7','#a98654',1.2)}</g>`+blur(leaf(94,176,-34,2.1,'#1d1008'),1,.5)+leaf(92,172,-34,2.1,'#a8622c')+Q('M94 171L134 142','#d99a5a',1)+at(R('#d9a441',-22,-3,38,6)+P('M16-3L26 0L16 3Z','#f1dfb6')+P('M23-1L26 0L23 1Z','#2a2a2a')+R('#c4574a',-27,-3,6,6),112,40,1,-28),
+ // 黑桌闪光
+ R('url(#zsFl)')+[...Array(26)].map((_,i)=>`<circle cx="${(i*47)%150}" cy="${(i*71)%200}" r=".6" fill="#fff" opacity=".35"/>`).join('')
+  +`<circle cx="124" cy="36" r="25" fill="#ffffff14" stroke="#fff" stroke-width="1.600"/><circle cx="124" cy="36" r="19" fill="#ffffff18" stroke="#fff9" stroke-width="1"/>`+Q('M108 26q6-10 16-9','#fff',2.4)+Q('M12 96C-10 60 40 66 22 36S70 12 52 40 20 70 36 82','#e9e9ea',2.4)+E(38,86,3.4,5,'#f5f5f5')
+  +`<g transform="rotate(14 118 162)">${R('#000',98,136,44,52,'opacity=".8"')+R('#f7f5ef',95,132,44,52)+R('#22262b',99,136,36,36)+P('M99 136H135L99 160Z','#4a525b','opacity=".7"')}</g>`+sd('cam',74,110,1.22,-10,'#000',.9)+I('cam',70,104,1.22,-10)+at(R('#000',-9,-13,24,34)+R('#e3b341',-12,-16,24,34)+R('#1d1d1f',-12,-16,24,6)+R('#1d1d1f',-4,-22,8,6)+R('#c33a2f',-12,0,24,7)+P('M12-10H34V14H12Z','#3a2a22')+[-7,-1,5,11].map(y=>R('#d8d2c4',15,y,3,2.500)+R('#d8d2c4',29,y,3,2.500)).join(''),36,166,.95,-16)+`<circle cx="118" cy="96" r="6" fill="#9fc3d6" opacity=".85"/><circle cx="116" cy="94" r="1.800" fill="#fff"/>`,
+ ].map(s=>`<svg viewBox="0 0 150 200" aria-hidden="true">${s}</svg>`);
+ document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${defs}</defs></svg>`);
+ return art})();
+let zsAt=0,zsShot=0,zsOn=[],zsAuto=true;
+const zsVal=id=>$(id).value.trim().replace(/^[“"「《]+|[”"」》。.，,；;]+$/g,'');
+const zsShots=['封面',...ZSSHOTS.map(s=>s[0])];
+// 商品素材：点选的、自己写的都算；都没有就让 AI 看着商品挑
+function zsProps(){const a=[...zsOn,zsVal('zsOwn')].filter(Boolean);
+ return a.length?`商品素材：${a.join('；')}。按真实大小放在商品近旁，前后错开，有高有低，最近的一样和商品轻轻挨着。`
+ :'商品素材：从商品的原料、用途和使用它的那一刻里，挑两样真实的小东西放在它近旁。一样保持完整，一样切开、掰开或正在用。只挑一看就和这件商品有关的，颜色和商品接近，或刚好衬出它。'}
+function zsPromptText(){
+ const [,,,set,title,angle]=SETS[zsAt],n=zsVal('zsName');
+ if(zsShot)return `${ZSSHOTS[zsShot-1][1].replace('【角度】',()=>angle)}\n${ZSSHOTTAIL}`;
+ const i=set.indexOf('\n摆法：'),on=$('zsText').checked,t=zsVal('zsTitle');
+ return [ZSHEAD+(n?`商品是${n}。`:''),set.slice(0,i),zsProps(),set.slice(i+1),ZSTAIL,on?`标题设计：${title}${t?`标题写“${t}”，逐字准确，只写这一遍。`:'标题三到八个字，写这一刻的感受，由你来想。'}\n${ZSWITHTEXT}`:ZSNOTEXT].join('\n')}
+function zsPicks(){const k=+$('zsKind').value,list=k<0?[]:ZSKINDS[k][2];
+ $('zsPicks').replaceChildren(...list.map(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',zsOn.includes(t));
+  b.onclick=()=>{zsOn=zsOn.includes(t)?zsOn.filter(x=>x!==t):[...zsOn,t].slice(-3);[...$('zsPicks').children].forEach(x=>x.setAttribute('aria-pressed',zsOn.includes(x.textContent)));zsDraw()};return b}));
+ $('zsPickHead').hidden=k<0}
+function zsDraw(){
+ const [n]=SETS[zsAt];[...$('zsCards').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===zsAt));
+ [...$('zsShot').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===zsShot));
+ $('zsPickTip').textContent=+$('zsKind').value<0?'AI 会看着实拍照，按商品的原料和用途自己挑两样。想自己定，就选一类素材。':zsOn.length?'果肉、药材这类原料，只选商品里真有的。':'不选也可以，AI 会看着实拍照自己挑两样。果肉、药材这类原料，只选商品里真有的。';
+ $('zsTextBox').hidden=zsShot>0;$('zsTitleBox').hidden=!$('zsText').checked;
+ $('zsSteps').innerHTML=(zsShot?['先用“封面”提示词出一张满意的图。','在同一个对话里接着发这段，布景和光线才接得上。']:['在生图 AI 里新开对话，上传商品实拍照。','粘贴这段提示词发送。每换一套布景都新开一次对话。']).map(s=>`<li>${s}</li>`).join('');
+ $('zsCopy').textContent=zsShot?`复制“${zsShots[zsShot]}”提示词`:`复制“${n}”封面提示词`;$('zsPrompt').textContent=zsPromptText();$('zsMsg').textContent='';
+ $('zsNote').textContent=`看着上面这组图，为${zsVal('zsName')||'这件商品'}写一篇小红书笔记。\n标题：20 个字以内，写一个具体的使用时刻。\n正文：120 字左右，分三四小段，像跟朋友说话。先写什么时候会用到它，再写两个图上看得见的细节，最后问一个问题。\n末尾带三到五个话题。\n不编亲身体验，不写功效、价格、销量和图上看不出来的参数，不用“绝绝子”“闭眼入”这类套话。`;
+ $('zsDrug').hidden=!/药|止痒|无比滴|無比滴/.test($('zsName').value)}
+$('zsCards').append(...SETS.map(([n,d,fit],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=zsArt[i]+`<b>${n}</b><span>${d}</span><span>适合${fit}</span>`;b.onclick=()=>{zsAt=i;zsDraw()};return b}));
+$('zsShot').append(...zsShots.map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{zsShot=i;zsDraw()};return b}));
+$('zsKind').append(new Option('让 AI 看图挑','-1'),...ZSKINDS.map(([n],i)=>new Option(n,i)));
+$('zsKind').onchange=()=>{zsAuto=false;zsOn=[];zsPicks();zsDraw()};
+// 填了商品名就自动翻到对应的素材；手动选过以后不再自动换
+$('zsName').oninput=()=>{if(zsAuto){const n=$('zsName').value,k=n?ZSKINDS.findIndex(([,r])=>new RegExp(r).test(n)):-1;if(+$('zsKind').value!==k){$('zsKind').value=k;zsOn=[];zsPicks()}}zsDraw()};
+for(const id of ['zsOwn','zsTitle'])$(id).oninput=zsDraw;$('zsText').onchange=zsDraw;
+$('zsCopy').onclick=async()=>{if(await put(zsPromptText(),$('zsMsg'),$('zsPrompt')))$('zsMsg').textContent=zsShot?'已复制。发到刚才出封面的那个对话里。':'已复制。和商品实拍照一起发给生图 AI。'};
+$('zsNoteCopy').onclick=()=>put($('zsNote').textContent,$('zsNoteMsg'),$('zsNote'));
+$('zsFix').append(...ZSFIX.map(([h,t])=>fixRow(h,t)[0]));
+$('zsCheck').onclick=()=>{const n=$('zsName').value.trim();if(n&&!$('name').value)$('name').value=n;$('type').value='场景图';tab('check');auto();show();scrollTo(0,0)};
+$('zsLay').onclick=()=>{const n=$('zsName').value.trim();toPoster();if(n&&!$('hName').value)$('hName').value=n;scrollTo(0,0)};
+$('oldOpen').onclick=()=>{const o=$('oldMake'),h=o.hidden=!o.hidden;$('oldOpen').setAttribute('aria-expanded',!h);$('oldOpen').textContent=h?'打开原来的分步做法和白底主图':'收起原来的分步做法和白底主图';if(!h)o.scrollIntoView({behavior:calm?'auto':'smooth'})};
+zsPicks();zsDraw();
 </script></body></html>
 
